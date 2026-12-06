@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NQH™ Practice | Miindtraa</title>
+<meta name="description" content="Your NQH™ Practice app from Miindtraa: Pattern Map, Case Lab, Daily Reset, Call Prep and Morning Healing Tribe.">
+<meta name="theme-color" content="#FCF8F1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#FCF8F1;--cream:#F5E9DC;--blush:#F7EBE1;--white:#FFFDFC;
+  --gold:#C6A15B;--gold2:#A77A2E;--champ:#D9BE82;
+  --ink:#211B18;--body:#4A403A;--taupe:#7C6C62;
+  --rose:#D94F78;--wine:#B93661;--pink:#F3D5DE;--plum:#4D275F;
+  --radius:18px;--shadow:0 6px 24px rgba(77,39,95,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ivory);color:var(--body);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.55;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;color:var(--ink);line-height:1.15;margin:0 0 .4em}
+h1{font-size:2.1rem}h2{font-size:1.75rem}h3{font-size:1.3rem}
+p{margin:0 0 .8em}
+a{color:var(--wine)}
+button,input,textarea,select{font:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px 110px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(252,248,241,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--cream)}
+header.top .in{max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 18px}
+.brand{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:1.25rem;color:var(--plum);letter-spacing:.02em}
+.brand small{display:block;font-family:Inter,sans-serif;font-size:.62rem;letter-spacing:.18em;color:var(--gold2);text-transform:uppercase;font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 12px;font-size:.78rem;font-weight:600}
+.pill.on{background:#EAF3E6;color:#3E6B35}
+.pill.off{background:var(--pink);color:var(--wine)}
+.eyebrow{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);font-weight:700;margin-bottom:6px}
+.muted{color:var(--taupe);font-size:.92rem}
+.card{background:var(--white);border:1px solid var(--cream);border-radius:var(--radius);padding:18px;margin:14px 0;box-shadow:var(--shadow)}
+.card.gold{border-color:var(--champ);background:linear-gradient(180deg,#FFFDFC,#FBF3E6)}
+.card.plum{background:var(--plum);color:#F5E9DC;border:none}
+.card.plum h2,.card.plum h3{color:#FFFDFC}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:999px;padding:14px 22px;font-weight:700;cursor:pointer;text-decoration:none;font-size:1rem;min-height:48px}
+.btn.rose{background:linear-gradient(135deg,#E15B7F,#B93661);color:#fff;box-shadow:0 6px 18px rgba(185,54,97,.28)}
+.btn.gold{background:linear-gradient(135deg,#A77A2E,#D8BA76,#B58736);color:var(--ink)}
+.btn.ghost{background:transparent;border:1.5px solid var(--gold);color:var(--gold2)}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.hero{position:relative;border-radius:24px;overflow:hidden;margin:16px 0;background:linear-gradient(160deg,#FBF3E6,#F7EBE1 55%,#F3D5DE)}
+.hero img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 60%}
+.hero .txt{position:absolute;left:0;right:0;top:0;padding:22px 20px;background:linear-gradient(180deg,rgba(252,248,241,.95),rgba(252,248,241,0))}
+.hero.noimg img{display:none}.hero.noimg .txt{position:static;padding:28px 20px 30px;background:none}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.tile{position:relative;background:var(--white);border:1px solid var(--cream);border-radius:16px;padding:16px 14px;text-align:left;cursor:pointer;box-shadow:var(--shadow);color:var(--body);min-height:120px}
+.tile b{display:block;font-family:"Cormorant Garamond",serif;font-size:1.22rem;color:var(--ink);margin:6px 0 2px}
+.tile span{font-size:.82rem;color:var(--taupe)}
+.tile .ic{font-size:1.4rem}
+.tile .lock{position:absolute;top:10px;right:10px;font-size:.7rem;background:var(--pink);color:var(--wine);border-radius:999px;padding:2px 8px;font-weight:700}
+.tile.wide{grid-column:1/-1}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(255,253,252,.97);border-top:1px solid var(--cream);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav.tabs button{background:none;border:none;padding:9px 2px 10px;font-size:.7rem;color:var(--taupe);cursor:pointer;font-weight:600}
+nav.tabs button i{display:block;font-style:normal;font-size:1.25rem;margin-bottom:2px}
+nav.tabs button[aria-current="page"]{color:var(--wine)}
+section.view{display:none}section.view.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+label.f{display:block;font-weight:600;color:var(--ink);margin:14px 0 6px;font-size:.95rem}
+textarea,input[type=text],input[type=tel],select{width:100%;border:1.5px solid var(--cream);border-radius:12px;padding:12px;background:#fff;color:var(--ink);font-size:1rem}
+textarea:focus,input:focus,select:focus{outline:none;border-color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.chips button{border:1.5px solid var(--cream);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;color:var(--body);font-size:.9rem}
+.chips button[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:#fff}
+.steps{display:flex;gap:6px;margin:12px 0 4px}
+.steps span{flex:1;height:5px;border-radius:5px;background:var(--cream)}
+.steps span.on{background:var(--gold)}
+.reveal{background:var(--blush);border-left:4px solid var(--gold);border-radius:12px;padding:12px 14px;margin:10px 0;font-size:.96rem}
+.reveal b{color:var(--plum)}
+.case-head{display:flex;gap:14px;align-items:center}
+.case-head img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--champ);background:var(--cream);flex:none}
+.layers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.layer{border-radius:14px;padding:12px;border:1.5px solid var(--cream);background:#fff}
+.layer h4{margin:0 0 4px;font-family:"Cormorant Garamond",serif;font-size:1.15rem;color:var(--ink)}
+.layer small{display:block;color:var(--taupe);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+.layer.hit{border-color:var(--gold);background:#FBF3E6}
+.layer.gap{border-color:var(--rose);background:#FDF0F4}
+.layer p{font-size:.9rem;margin:6px 0 0}
+.breath{width:210px;height:210px;margin:18px auto;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle,#FFFDFC 0%,#F7EBE1 55%,#D9BE82 100%);box-shadow:0 0 0 10px rgba(198,161,91,.12);transition:transform 4s ease-in-out}
+.breath b{font-family:"Cormorant Garamond",serif;font-size:1.7rem;color:var(--plum)}
+.breath span{font-size:2rem;font-weight:700;color:var(--gold2)}
+.timer{font-size:2.4rem;font-weight:700;color:var(--plum);text-align:center;font-variant-numeric:tabular-nums}
+.guide{text-align:center;font-family:"Cormorant Garamond",serif;font-size:1.35rem;color:var(--ink);min-height:4.2em;padding:0 6px}
+.lockbox{border:1.5px dashed var(--rose);background:#FDF0F4;border-radius:var(--radius);padding:20px;text-align:center;margin:16px 0}
+.stat{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.stat div{flex:1;min-width:120px;background:#fff;border:1px solid var(--cream);border-radius:14px;padding:10px;text-align:center}
+.stat b{display:block;font-family:"Cormorant Garamond",serif;font-size:1.5rem;color:var(--plum)}
+.stat span{font-size:.78rem;color:var(--taupe)}
+ol.path{counter-reset:p;list-style:none;padding:0;margin:10px 0}
+ol.path li{counter-increment:p;position:relative;padding:4px 0 14px 46px}
+ol.path li:before{content:counter(p);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--plum);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+ol.path li b{color:var(--ink)}
+.imgwide{width:100%;border-radius:14px;display:block;margin:10px 0;border:1px solid var(--cream)}
+.founders{display:flex;gap:12px;align-items:center}
+.founders img{width:70px;height:70px;border-radius:50%;object-fit:cover;border:2px solid var(--champ)}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:.9rem;z-index:50;max-width:90%}
+.foot{font-size:.75rem;color:var(--taupe);text-align:center;margin:26px 0 10px}
+.check{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid var(--cream);border-radius:12px;background:#fff;margin:6px 0;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--plum)}
+.result{border-radius:16px;padding:16px;background:var(--plum);color:#F5E9DC;margin:12px 0}
+.result h3{color:#fff}
+.small{font-size:.85rem}
+.hide{display:none!important}
+@media print{header.top,nav.tabs,.noprint,.btn{display:none!important}section.view{display:none!important}#view-map{display:block!important}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="brand">NQH™ Practice<small>Miindtraa</small></div>
+  <span id="passPill" class="pill off">Starter Pass locked</span>
+</div></header>
+
+<main class="wrap">
+
+<!-- HOME -->
+<section class="view active" id="view-home">
+  <div class="hero" id="hero">
+    <img src="img/home.jpg" alt="Illustration of a woman meditating, a golden thread linking head, heart, belly and hands" onerror="this.closest('.hero').classList.add('noimg')">
+    <div class="txt">
+      <div class="eyebrow">Your NQH™ Practice</div>
+      <h1>Thoughts. Feelings. Energy. Action.</h1>
+      <p class="muted">Patterns come back when one of these is left out. This app helps you see all four, practise reading them, and take your next step.</p>
+    </div>
+  </div>
+
+  <div id="unlockCard" class="card gold">
+    <div class="eyebrow">NQH™ Practitioner Starter Pass · ₹996</div>
+    <h3>Unlock Case Lab, Daily Reset, Call Prep and Tribe</h3>
+    <p class="small">Includes your 45-minute Practitioner Readiness Call with Pankaj Nikam, 12 months of Morning Healing Tribe and this full app.</p>
+    <a class="btn rose block" id="buyBtn" href="#" target="_blank" rel="noopener">Get the Starter Pass</a>
+    <p class="small muted" style="margin:12px 0 6px">Already have it? Enter the pass code from your Miindtraa Academy welcome lesson.</p>
+    <div class="row"><input type="text" id="codeIn" placeholder="Pass code" autocomplete="off" style="flex:1;min-width:140px"><button class="btn ghost" id="codeBtn">Unlock</button></div>
+  </div>
+
+  <div class="tiles">
+    <button class="tile" data-go="map"><span class="ic">🗺️</span><b>Pattern Map</b><span>Read one repeating pattern across all four layers</span></button>
+    <button class="tile" data-go="lab"><span class="lock" data-lock>Pass</span><span class="ic">🔍</span><b>Case Lab</b><span>Read three practice cases like a practitioner</span></button>
+    <button class="tile" data-go="reset"><span class="lock" data-lock>Pass</span><span class="ic">🌕</span><b>Daily Reset</b><span>8 minutes. 4-4-8 breath. Guided</span></button>
+    <button class="tile" data-go="prep"><span class="lock" data-lock>Pass</span><span class="ic">📞</span><b>Call Prep</b><span>Get ready for your Readiness Call</span></button>
+    <button class="tile wide" data-go="tribe"><span class="lock" data-lock>Pass</span><span class="ic">☀️</span><b>Morning Healing Tribe</b><span id="tribeTileTxt">Live every Wednesday, 7:30 AM IST</span></button>
+    <button class="tile wide" data-go="path"><span class="ic">🎓</span><b>Become a certified NQH™ Practitioner</b><span>What the 6-week certification looks like</span></button>
+  </div>
+  <p class="foot">NQH™ is a registered trademark of Miindtraa · @miindtraa<br>A learning tool, not therapy or medical advice.</p>
+</section>
+
+<!-- PATTERN MAP -->
+<section class="view" id="view-map">
+  <div class="eyebrow" style="margin-top:18px">Pattern Map</div>
+  <h2>Why does this keep happening?</h2>
+  <div class="steps" id="mapSteps"></div>
+  <div id="mapBody"></div>
+  <div class="row noprint" style="margin-top:14px">
+    <button class="btn ghost" id="mapBack">Back</button>
+    <button class="btn rose" id="mapNext" style="flex:1">Next</button>
+  </div>
+</section>
+
+<!-- CASE LAB -->
+<section class="view" id="view-lab">
+  <div class="eyebrow" style="margin-top:18px">Case Lab</div>
+  <h2>Read the pattern before you see the answer</h2>
+  <p class="muted">Three fictional practice cases. Write your read first. Then see how a trained NQH™ practitioner reads the same person.</p>
+  <div id="labBody"></div>
+</section>
+
+<!-- DAILY RESET -->
+<section class="view" id="view-reset">
+  <div class="eyebrow" style="margin-top:18px">Daily Reset</div>
+  <h2>8 minutes for yourself</h2>
+  <p class="muted">Sit comfortably. Eyes open or closed. Breathe in for 4, hold for 4, breathe out for 8. Stop whenever you need to.</p>
+  <div id="resetBody"></div>
+</section>
+
+<!-- CALL PREP -->
+<section class="view" id="view-prep">
+  <div class="eyebrow" style="margin-top:18px">Call Prep</div>
+  <h2>Get the most from your Readiness Call</h2>
+  <p class="muted">Seven short questions. Your answers go to our team on WhatsApp only when you tap send, so Pankaj walks in knowing your story.</p>
+  <div id="prepBody"></div>
+</section>
+
+<!-- TRIBE -->
+<section class="view" id="view-tribe">
+  <div class="eyebrow" style="margin-top:18px">Morning Healing Tribe</div>
+  <h2>Every Wednesday, 7:30 AM IST</h2>
+  <div id="tribeBody"></div>
+</section>
+
+<!-- PATH -->
+<section class="view" id="view-path">
+  <div class="eyebrow" style="margin-top:18px">Become a Practitioner</div>
+  <h2>From knowing techniques to running a full session</h2>
+  <p>Most trainings teach one layer and leave you to join the rest. NQH™ works on thoughts, feelings, energy and action in one session, in a set order, so the pattern has nowhere left to come back from.</p>
+  <div class="layers">
+    <div class="layer hit"><small>Mind-Brain Synergy</small><h4>Thoughts</h4><p>What the person believes about themselves and the situation.</p></div>
+    <div class="layer hit"><small>Emotional Mastery</small><h4>Feelings</h4><p>What is felt, and what was never let out.</p></div>
+    <div class="layer hit"><small>Energetic Alignment</small><h4>Energy</h4><p>Where the body holds it: a tight chest, a closed throat, a knot in the stomach.</p></div>
+    <div class="layer hit"><small>Manifestation Dynamics</small><h4>Action</h4><p>What the person does next, and practises until it holds.</p></div>
+  </div>
+  <img class="imgwide" src="https://img.flexifunnels.com/images/40022/nqhtriad_met35_1200.jpg" alt="The 16 NQH techniques across the four pillars" loading="lazy" onerror="this.remove()">
+  <h3>The NQH™ Practitioner Certification</h3>
+  <ol class="path">
+    <li><b>6 weeks, 2 modules a week.</b> Learn 16 techniques, 4 for each layer, at your own pace.</li>
+    <li><b>Live practice every Friday.</b> Breakout role-plays: you guide, you receive, you observe.</li>
+    <li><b>Support between sessions.</b> Questions answered by the team and the founders.</li>
+    <li><b>Assessment.</b> An MCQ test and 5 recorded case studies. You are certified when you can do it, not when you finish watching.</li>
+    <li><b>IPHM-accredited certificate.</b> From India's only IPHM-accredited NQH™ trainers.</li>
+  </ol>
+  <div class="stat"><div><b>500+</b><span>practitioners trained</span></div><div><b>5.0</b><span>Google rating</span></div><div><b>35+</b><span>modalities between the founders</span></div></div>
+  <div class="card">
+    <div class="founders">
+      <img src="https://img.flexifunnels.com/images/40022/nqhfoundersclose_x67zo_800.jpg" alt="Dr. Amaey Parekh and Pankaj Nikam" loading="lazy" onerror="this.remove()">
+      <div><b style="color:var(--ink)">Dr. Amaey Parekh &amp; Pankaj Nikam</b><br><span class="small muted">Counselling Psychologists, co-creators of NQH™, authors of <i>Rewire Your Reality</i></span></div>
+    </div>
+  </div>
+  <div class="card plum">
+    <h3>Which route fits you?</h3>
+    <p class="small">That is what the Practitioner Readiness Call is for. 45 minutes with Pankaj Nikam, included in your Starter Pass.</p>
+    <a class="btn rose block" id="pathCta" href="#" target="_blank" rel="noopener">Book my Readiness Call</a>
+  </div>
+</section>
+
+</main>
+
+<nav class="tabs" aria-label="App sections"><div class="in">
+  <button data-go="home" aria-current="page"><i>🏠</i>Home</button>
+  <button data-go="map"><i>🗺️</i>Map</button>
+  <button data-go="lab"><i>🔍</i>Case Lab</button>
+  <button data-go="reset"><i>🌕</i>Reset</button>
+  <button data-go="path"><i>🎓</i>Path</button>
+</div></nav>
+<div class="toast hide" id="toast" role="status"></div>
+
+<script>
+'use strict';
+/* ===== Settings: edit these before each run ===== */
+const CONFIG = {
+  passCodes: ['NQHSTART27'],                 // pass code given inside the Miindtraa Academy course
+  buyUrl: 'https://academy.miindtraa.com/web/checkout/6b14f3410eacdad358026b33', // NQH Practitioner Starter Pass checkout
+  callUrl: 'https://tidycal.com/miindtraa/nqh-starter-pass-readiness-call',
+  whatsapp: '919226274320',
+  tribeUrl: 'https://academy.miindtraa.com/',
+  tribeFirst: '2027-01-06T02:00:00Z',         // Wed 6 Jan 2027, 7:30 AM IST
+  audio: 'assets/nqh-self-healing-meditation.m4a'
+};
+/* ================================================= */
+const KEY='nqh-practice-v1';
+let S={unlocked:false,map:{step:0,mode:'case',reveal:0,n:{},tools:[]},lab:{},prep:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object')S={...S,...s,map:{...S.map,...(s.map||{})}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+function h(tag,attrs={},...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k==='class')e.className=v;else if(k==='html')e.innerHTML=v;else if(k.startsWith('on')&&typeof v==='function')e.addEventListener(k.slice(2),v);else e.setAttribute(k,v)}kids.flat().forEach(c=>{if(c!=null)e.append(c.nodeType?c:document.createTextNode(c))});return e}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.add('hide'),3200)}
+
+/* ---------- pass ---------- */
+function checkCode(c){return CONFIG.passCodes.includes(String(c||'').trim().toUpperCase())}
+(function(){const p=new URLSearchParams(location.search).get('pass');if(p&&checkCode(p)){S.unlocked=true;save();history.replaceState(null,'',location.pathname+location.hash)}})();
+function renderPass(){
+  $('#passPill').textContent=S.unlocked?'Starter Pass active':'Starter Pass locked';
+  $('#passPill').className='pill '+(S.unlocked?'on':'off');
+  $('#unlockCard').classList.toggle('hide',S.unlocked);
+  $$('[data-lock]').forEach(e=>e.classList.toggle('hide',S.unlocked));
+  $('#buyBtn').href=CONFIG.buyUrl;
+  const cta=$('#pathCta');
+  if(S.unlocked){cta.textContent='Book my Readiness Call';cta.href=CONFIG.callUrl}else{cta.textContent='Get the Starter Pass, call included';cta.href=CONFIG.buyUrl}
+}
+$('#codeBtn').onclick=()=>{if(checkCode($('#codeIn').value)){S.unlocked=true;save();renderPass();renderAll();toast('Starter Pass unlocked. Welcome.')}else toast('That code did not match. Check your Academy welcome lesson.')};
+
+function lockbox(what){return h('div',{class:'lockbox'},h('h3',{},what+' is part of the Starter Pass'),h('p',{class:'small'},'₹996 for your Practitioner Readiness Call with Pankaj Nikam, 12 months of Morning Healing Tribe and the full NQH™ Practice app.'),h('a',{class:'btn rose block',href:CONFIG.buyUrl,target:'_blank',rel:'noopener'},'Get the Starter Pass'),h('p',{class:'small muted',style:'margin-top:10px'},'Have a pass code? Enter it on the Home screen.'))}
+
+/* ---------- navigation ---------- */
+function go(v){$$('section.view').forEach(s=>s.classList.toggle('active',s.id==='view-'+v));$$('nav.tabs button').forEach(b=>{if(b.dataset.go===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);window.scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();go(b.dataset.go)}});
+
+/* ---------- Pattern Map ---------- */
+const MEERA=[
+ ['Start here','Meera feels lighter after every healing session. But when someone asks her for something she does not want to do, she still says yes, then feels upset with herself.'],
+ ['Detail one','She says: "If I say no, they will think I am selfish." She feels guilt first, then anger at herself.'],
+ ['Detail two','When she is asked, her chest tightens and her throat feels like it closes. She swallows the no.'],
+ ['Detail three','Requests keep coming at work and at home. She has never practised saying no in a real moment between sessions.']
+];
+const FEEL=['Guilt','Fear','Anger','Hurt','Shame','Sadness','Not sure'];
+const BODY=['Head','Throat','Chest','Stomach','Shoulders or neck','Nothing clear'];
+const TOOLS=[
+ ['Reiki','EF'],['Sound healing','EF'],['Pranic or energy healing','E'],['Theta healing','TE'],['EFT or tapping','FE'],
+ ['NLP','TA'],['Hypnotherapy','TF'],['Counselling, CBT or talk therapy','TF'],['Life or business coaching','AT'],
+ ['Tarot, astrology or numerology','T'],['Meditation or breathwork','EF'],['Yoga','E'],['Inner child or regression work','FT'],['Akashic records','T']
+];
+const LAYERS={T:['Thoughts','Mind-Brain Synergy'],F:['Feelings','Emotional Mastery'],E:['Energy','Energetic Alignment'],A:['Action','Manifestation Dynamics']};
+const MAPSTEPS=5;
+function field(key,label,ph,rows=2){const t=h('textarea',{rows,placeholder:ph||'',maxlength:800});t.value=S.map.n[key]||'';t.oninput=()=>{S.map.n[key]=t.value;save()};return [h('label',{class:'f'},label),t]}
+function chips(key,list){const w=h('div',{class:'chips'});list.forEach(v=>{const b=h('button',{type:'button','aria-pressed':String(S.map.n[key]===v)},v);b.onclick=()=>{S.map.n[key]=S.map.n[key]===v?'':v;save();renderMap()};w.append(b)});return w}
+function meera(upto){const w=h('div',{});const img=h('div',{class:'case-head'},h('img',{src:'img/meera.jpg',alt:'Illustration of Meera',onerror:"this.remove()"}),h('div',{},h('div',{class:'eyebrow'},'Fictional teaching case'),h('h3',{},'Meera, 34')));w.append(img);for(let i=0;i<=Math.min(upto,3);i++)w.append(h('div',{class:'reveal'},h('b',{},MEERA[i][0]+': '),MEERA[i][1]));if(upto<3)w.append(h('button',{class:'btn ghost',type:'button',onclick:()=>{S.map.reveal=Math.min(3,S.map.reveal+1);save();renderMap()}},'Reveal next detail'));return w}
+function toolResult(){
+  const sel=S.map.tools||[];const cov={T:0,F:0,E:0,A:0};
+  sel.forEach(n=>{const t=TOOLS.find(x=>x[0]===n);if(t)[...t[1]].forEach(l=>cov[l]++)});
+  const open=Object.keys(cov).filter(k=>!cov[k]);
+  const grid=h('div',{class:'layers'},...Object.keys(LAYERS).map(k=>h('div',{class:'layer '+(sel.length&&!S.map.none?(cov[k]?'hit':'gap'):'')},h('small',{},LAYERS[k][1]),h('h4',{},LAYERS[k][0]),h('p',{},S.map.none?'Your starting point':cov[k]?'Your methods reach this':'Open layer'))));
+  let title,txt;
+  if(S.map.none){title='You get to start clean.';txt='Instead of collecting ten methods one by one, you can learn one method that works on all four layers from your first session. That is what NQH™ training is built for.'}
+  else if(!sel.length){return h('p',{class:'muted small'},'Tick the methods you use to see your result.')}
+  else if(open.length){title='Open layer'+(open.length>1?'s':'')+': '+open.map(k=>LAYERS[k][0]).join(' and ')+'.';txt='Your methods mostly work on '+Object.keys(cov).filter(k=>cov[k]).map(k=>LAYERS[k][0].toLowerCase()).join(', ')+'. When a pattern keeps returning, it is often coming back from the layer nobody worked on. NQH™ training teaches you to work with every layer, in one session.'}
+  else{title='You have tools for every layer.';txt='They come from separate methods, though. What is usually missing is the order that joins them inside one session: which layer first, what next, and how to make the change hold. That joined sequence is what NQH™ training teaches.'}
+  return h('div',{},grid,h('div',{class:'result'},h('h3',{},title),h('p',{class:'small'},txt),h('p',{class:'small',style:'opacity:.8'},'A broad guide, not a judgment of your method.')))
+}
+function renderMap(){
+  const st=S.map.step;$('#mapSteps').replaceChildren(...Array.from({length:MAPSTEPS},(_,i)=>h('span',{class:i<=st?'on':''})));
+  const b=$('#mapBody');b.replaceChildren();const isCase=S.map.mode==='case';
+  if(st===0){
+    b.append(h('div',{class:'chips'},...[['case','Follow Meera'],['self','Use my own pattern']].map(([m,t])=>h('button',{type:'button','aria-pressed':String(S.map.mode===m),onclick:()=>{S.map.mode=m;save();renderMap()}},t))));
+    if(isCase)b.append(meera(S.map.reveal));
+    b.append(...field('situation',isCase?'In one line, what keeps happening to Meera?':'What keeps happening to you?','When ___ happens, I usually ___.'));
+    b.append(...field('first','Your first answer: why do you think it keeps happening?','Keep it. You will come back to it.'));
+  }
+  if(st===1){
+    b.append(h('h3',{},'Thoughts and feelings'),h('p',{class:'muted small'},'Write the actual words, not a guess about the cause.'));
+    if(isCase)b.append(meera(S.map.reveal));
+    b.append(...field('thought','What thought shows up in the moment?',isCase?'e.g. "If I say no..."':'"If I..., then..."'));
+    b.append(h('label',{class:'f'},'What feeling is strongest?'),chips('feeling',FEEL));
+  }
+  if(st===2){
+    b.append(h('h3',{},'Energy and action'),h('p',{class:'muted small'},'Where does the body hold it, and what happens next?'));
+    if(isCase)b.append(meera(S.map.reveal));
+    b.append(h('label',{class:'f'},'Where in the body?'),chips('body',BODY));
+    b.append(...field('action','What does '+(isCase?'Meera':'the person')+' do next?','What actually happens after the feeling.'));
+    b.append(...field('now','Now, why do you think it keeps happening?','Compare with your first answer.'));
+  }
+  if(st===3){
+    b.append(h('h3',{},'Your toolkit check'),h('p',{class:'muted small'},'Tick the methods you have learnt or use. Starting out? Tick the last box.'));
+    const none=h('label',{class:'check'},h('input',{type:'checkbox'}),h('span',{},'None yet, I am starting out'));none.querySelector('input').checked=!!S.map.none;none.querySelector('input').onchange=e=>{S.map.none=e.target.checked;if(S.map.none)S.map.tools=[];save();renderMap()};
+    TOOLS.forEach(([n])=>{const l=h('label',{class:'check'},h('input',{type:'checkbox'}),h('span',{},n));const i=l.querySelector('input');i.checked=(S.map.tools||[]).includes(n);i.disabled=!!S.map.none;i.onchange=()=>{const set=new Set(S.map.tools||[]);i.checked?set.add(n):set.delete(n);S.map.tools=[...set];save();renderMap()};b.append(l)});
+    b.append(none,toolResult());
+  }
+  if(st===4){
+    const n=S.map.n;
+    b.append(h('h3',{},isCase?'Meera\'s Pattern Map':'My Pattern Map'));
+    b.append(h('div',{class:'card'},h('div',{class:'eyebrow'},'What keeps happening'),h('p',{},n.situation||'Not filled in')));
+    b.append(h('div',{class:'layers'},
+      h('div',{class:'layer hit'},h('small',{},'Mind-Brain Synergy'),h('h4',{},'Thoughts'),h('p',{},n.thought||'Not filled in')),
+      h('div',{class:'layer hit'},h('small',{},'Emotional Mastery'),h('h4',{},'Feelings'),h('p',{},n.feeling||'Not filled in')),
+      h('div',{class:'layer hit'},h('small',{},'Energetic Alignment'),h('h4',{},'Energy'),h('p',{},n.body||'Not filled in')),
+      h('div',{class:'layer hit'},h('small',{},'Manifestation Dynamics'),h('h4',{},'Action'),h('p',{},n.action||'Not filled in'))));
+    b.append(h('div',{class:'card'},h('div',{class:'eyebrow'},'First answer'),h('p',{},n.first||'Not filled in'),h('div',{class:'eyebrow'},'Answer now'),h('p',{},n.now||'Not filled in')));
+    b.append(h('div',{class:'card plum'},h('h3',{},'You just read a pattern across four layers.'),h('p',{class:'small'},'Doing this for a client, safely, in every session, and knowing which technique to use on which layer, is what NQH™ certification trains you for.'),
+      S.unlocked?h('a',{class:'btn rose block',href:CONFIG.callUrl,target:'_blank',rel:'noopener'},'Book my Readiness Call'):h('a',{class:'btn rose block',href:CONFIG.buyUrl,target:'_blank',rel:'noopener'},'Get the Starter Pass (₹996)')));
+    b.append(h('div',{class:'row noprint'},h('button',{class:'btn ghost',type:'button',onclick:()=>window.print()},'Print or save PDF'),h('button',{class:'btn ghost',type:'button',onclick:copyMap},'Copy my map'),h('button',{class:'btn ghost',type:'button',onclick:()=>{if(confirmReset()){S.map={step:0,mode:S.map.mode,reveal:0,n:{},tools:[]};save();renderMap()}}},'Start a new map')));
+  }
+  $('#mapBack').disabled=st===0;$('#mapNext').classList.toggle('hide',st===MAPSTEPS-1);
+  $('#mapNext').textContent=st===2?'Next: toolkit check':st===3?'See my Pattern Map':'Next';
+}
+function confirmReset(){return true}
+function copyMap(){const n=S.map.n;const t=`My NQH Pattern Map\nWhat keeps happening: ${n.situation||''}\nThoughts: ${n.thought||''}\nFeelings: ${n.feeling||''}\nEnergy: ${n.body||''}\nAction: ${n.action||''}\nFirst answer: ${n.first||''}\nAnswer now: ${n.now||''}`;navigator.clipboard?.writeText(t).then(()=>toast('Copied'),()=>toast('Could not copy on this device'))}
+$('#mapNext').onclick=()=>{S.map.step=Math.min(MAPSTEPS-1,S.map.step+1);save();renderMap();window.scrollTo(0,0)};
+$('#mapBack').onclick=()=>{S.map.step=Math.max(0,S.map.step-1);save();renderMap();window.scrollTo(0,0)};
+
+/* ---------- Case Lab ---------- */
+const CASES=[
+ {id:'meera',name:'Meera, 34',who:'A healer\'s client',img:'img/meera.jpg',
+  story:['Meera has had six healing sessions. She feels lighter after each one.','When someone asks her for something she does not want to do, she still says yes, then feels angry with herself.','"If I say no, they will think I am selfish."','Her chest tightens and her throat feels like it closes when she is asked.'],
+  read:{T:'A belief that her worth depends on being agreeable: saying no means being selfish.',F:'Guilt before the yes, anger at herself after it.',E:'The chest tightens and the throat closes. She swallows the no in her body before she can say it.',A:'She says yes on autopilot and has never practised a different response in a real moment.'},
+  why:'Her sessions eased the feeling each time, but the belief and the body reaction were never worked on, and nothing new was practised between sessions. So the old pattern was still the only one she had.',
+  start:'Calm the body first with the 4-4-8 breath, trace where "no means selfish" was learnt, release the stored guilt, then rehearse one real no and agree a small test for the week.'},
+ {id:'kabir',name:'Kabir, 42',who:'A coach\'s client',img:'img/kabir.jpg',
+  story:['Kabir has planned his online launch three times with his coach. Each time he pulls back a week before.','He has a clear plan, deadlines and an accountability partner.','"What if people find out I am not as good as they think?"','He feels a knot in his stomach and spends launch week "perfecting" small things.'],
+  read:{T:'A fear of being found out: "I am not as good as they think."',F:'Dread and shame as the launch gets close.',E:'A knot in the stomach that reads as danger, so the body stops him.',A:'He delays by perfecting. The plan is clear, but his body treats going public as a threat.'},
+  why:'Coaching worked well on the action layer: plan, deadlines, accountability. But the fear lives in his thoughts, feelings and body. Each time the launch got close, the body won.',
+  start:'Settle the stomach knot first, find the moment he first felt judged for being seen, release that fear, then launch in small, safe steps the body can accept.'},
+ {id:'sana',name:'Sana, 27',who:'A therapist\'s client',img:'img/sana.jpg',
+  story:['Sana has been in talk therapy for eight months. She understands her pattern well.','"I know exactly why I go quiet in meetings. I still go quiet."','When she wants to speak, her throat tightens and her voice gets small.','She rehearses what she should have said, hours later.'],
+  read:{T:'Her insight is strong. She can explain the pattern clearly.',F:'Fear in the moment, then frustration with herself later.',E:'The throat tightens and the voice shrinks. The body reacts before her understanding can help.',A:'She stays silent and replays it afterwards. She has never practised speaking while the fear is present.'},
+  why:'Therapy did its job on thoughts and feelings: she understands. But understanding does not reach the throat, and nothing trained a new action in the moment. Insight without the body and action layers keeps the pattern alive.',
+  start:'Work with the throat and the fear held there first, release it, then practise using her voice in the session, and set one small speaking step for her next meeting.'}
+];
+function renderLab(){
+  const b=$('#labBody');b.replaceChildren();
+  if(!S.unlocked){b.append(lockbox('Case Lab'));return}
+  CASES.forEach(c=>{
+    const st=S.lab[c.id]||{};const card=h('div',{class:'card'});
+    card.append(h('div',{class:'case-head'},h('img',{src:c.img,alt:'Illustration of '+c.name.split(',')[0],onerror:"this.remove()"}),h('div',{},h('div',{class:'eyebrow'},c.who+' · fictional case'),h('h3',{},c.name))));
+    c.story.forEach(s=>card.append(h('div',{class:'reveal'},s)));
+    card.append(h('label',{class:'f'},'Which layer is loudest here?'));
+    const ch=h('div',{class:'chips'});Object.keys(LAYERS).forEach(k=>{const bt=h('button',{type:'button','aria-pressed':String(st.layer===k)},LAYERS[k][0]);bt.onclick=()=>{S.lab[c.id]={...st,layer:k};save();renderLab()};ch.append(bt)});card.append(ch);
+    const ta=h('textarea',{rows:3,placeholder:'Why does it keep coming back? Where would you start?'});ta.value=st.note||'';ta.oninput=()=>{S.lab[c.id]={...(S.lab[c.id]||{}),note:ta.value};save()};
+    card.append(h('label',{class:'f'},'Your read'),ta);
+    if(!st.shown){card.append(h('button',{class:'btn gold block',type:'button',style:'margin-top:12px',onclick:()=>{if(!(S.lab[c.id]||{}).note&&!(S.lab[c.id]||{}).layer){toast('Write your read first. That is the practice.');return}S.lab[c.id]={...(S.lab[c.id]||{}),shown:true};save();renderLab()}},'Show how an NQH™ practitioner reads it'))}
+    else{
+      card.append(h('h3',{style:'margin-top:16px'},'How an NQH™ practitioner reads it'));
+      card.append(h('div',{class:'layers'},...Object.keys(LAYERS).map(k=>h('div',{class:'layer hit'},h('small',{},LAYERS[k][1]),h('h4',{},LAYERS[k][0]),h('p',{},c.read[k])))));
+      card.append(h('p',{},h('b',{},'Why it keeps coming back: '),c.why));
+      card.append(h('p',{},h('b',{},'Where a session would start: '),c.start));
+      card.append(h('p',{class:'small muted'},'In the certification you learn the techniques for each of these steps, practise them live on Fridays, and get assessed on real case studies.'));
+    }
+    b.append(card);
+  });
+  b.append(h('div',{class:'card plum'},h('h3',{},'Want to do this for real clients?'),h('p',{class:'small'},'Bring your Case Lab notes to your Readiness Call.'),h('a',{class:'btn rose block',href:CONFIG.callUrl,target:'_blank',rel:'noopener'},'Book my Readiness Call')));
+}
+
+/* ---------- Daily Reset ---------- */
+const GUIDE=[
+ [0,'Arrive. Feel your feet on the floor and your back supported.'],
+ [30,'Breathe in for 4. Hold for 4. Breathe out slowly for 8.'],
+ [120,'Imagine golden white light above you, spiralling down into the crown of your head. Let your brain breathe.'],
+ [210,'Let the light move down to your chest. Notice any heaviness there. No need to fix it. Just notice.'],
+ [270,'As you breathe out, see that heaviness leave your chest like dark smoke. Say inside: I am safe to release this now.'],
+ [330,'Once more: it is safe for me to let go of this emotional weight.'],
+ [390,'See your future self standing in front of you, calm and clear. A golden thread joins your heart to theirs.'],
+ [440,'Wrap yourself in a cocoon of golden white light. Feel your feet grounded into the earth.'],
+ [470,'Coming back now. 5, 4, 3, 2, 1. Rub your palms together and place them on your eyes.'],
+ [480,'Thank you, thank you, thank you.']
+];
+let R={left:480,run:false,t:null,phase:0,pt:0};
+function renderReset(){
+  const b=$('#resetBody');b.replaceChildren();
+  if(!S.unlocked){b.append(lockbox('Daily Reset'));return}
+  b.append(h('div',{class:'breath',id:'breath'},h('b',{id:'bLabel'},'Ready'),h('span',{id:'bCount'},'')));
+  b.append(h('div',{class:'timer',id:'rTimer'},fmt(R.left)));
+  b.append(h('p',{class:'guide',id:'rGuide'},'Tap start when you are settled.'));
+  b.append(h('div',{class:'row'},h('button',{class:'btn rose',style:'flex:1',type:'button',id:'rStart',onclick:toggleReset},R.run?'Pause':'Start'),h('button',{class:'btn ghost',type:'button',onclick:()=>{stopReset();R.left=480;renderReset()}},'Reset')));
+  b.append(h('div',{class:'card',style:'margin-top:22px'},h('div',{class:'eyebrow'},'Longer practice'),h('h3',{},'Complete NQH™ self-healing meditation'),h('p',{class:'small muted'},'About 25 minutes, guided by Dr. Amaey. Use headphones.'),h('audio',{controls:'',preload:'none',src:CONFIG.audio,style:'width:100%'})));
+}
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function toggleReset(){R.run?stopReset():startReset();const s=$('#rStart');if(s)s.textContent=R.run?'Pause':'Start'}
+function startReset(){R.run=true;tick();R.t=setInterval(tick,1000)}
+function stopReset(){R.run=false;clearInterval(R.t)}
+function tick(){
+  const el=480-R.left;const g=GUIDE.filter(x=>x[0]<=el).pop();if($('#rGuide'))$('#rGuide').textContent=g[1];
+  const cyc=el%16;let lab,n,sc;if(cyc<4){lab='Breathe in';n=4-cyc;sc=1.12}else if(cyc<8){lab='Hold';n=8-cyc;sc=1.12}else{lab='Breathe out';n=16-cyc;sc=.86}
+  if($('#bLabel')){$('#bLabel').textContent=lab;$('#bCount').textContent=n;$('#breath').style.transform='scale('+sc+')'}
+  if($('#rTimer'))$('#rTimer').textContent=fmt(R.left);
+  if(R.left<=0){stopReset();if($('#bLabel'))$('#bLabel').textContent='Done';if($('#rStart'))$('#rStart').textContent='Start';R.left=480;return}
+  R.left--;
+}
+
+/* ---------- Call Prep ---------- */
+const PREP=[
+ ['name','Your name','text'],
+ ['who','Which describes you best?','chips',['Aspiring healer','Practising healer','Coach','Therapist or counsellor']],
+ ['methods','Which methods have you learnt so far?','text','e.g. Reiki, NLP, CBT, or none yet'],
+ ['clients','How many clients or sessions do you have in a month?','chips',['None yet','1 to 5','6 to 15','16 or more']],
+ ['goal','What do you want to be able to do in the next 6 months?','area','Be specific: the kind of client, the kind of session'],
+ ['stopped','What has held you back so far?','chips',['Confidence','No clear structure','Time','Finding clients','Support','Something else']],
+ ['time','How much time can you give to learning each week?','chips',['1 to 2 hours','3 to 5 hours','6 hours or more']]
+];
+function renderPrep(){
+  const b=$('#prepBody');b.replaceChildren();
+  if(!S.unlocked){b.append(lockbox('Call Prep'));return}
+  PREP.forEach(([k,l,t,o])=>{
+    b.append(h('label',{class:'f'},l));
+    if(t==='chips'){const w=h('div',{class:'chips'});o.forEach(v=>{const bt=h('button',{type:'button','aria-pressed':String(S.prep[k]===v)},v);bt.onclick=()=>{S.prep[k]=v;save();renderPrep()};w.append(bt)});b.append(w)}
+    else{const i=t==='area'?h('textarea',{rows:3,placeholder:o||''}):h('input',{type:'text',placeholder:o||''});i.value=S.prep[k]||'';i.oninput=()=>{S.prep[k]=i.value;save()};b.append(i)}
+  });
+  if(S.map.n.situation)b.append(h('p',{class:'small muted',style:'margin-top:12px'},'Your Pattern Map will be added to the message.'));
+  b.append(h('div',{style:'margin-top:18px'},h('button',{class:'btn rose block',type:'button',onclick:sendPrep},'Send to the Miindtraa team on WhatsApp')));
+  b.append(h('a',{class:'btn ghost block',style:'margin-top:10px',href:CONFIG.callUrl,target:'_blank',rel:'noopener'},'Book my Readiness Call'));
+  b.append(h('p',{class:'small muted',style:'margin-top:10px'},'After you book, Preksha from our team will WhatsApp you to confirm your slot.'));
+}
+function sendPrep(){
+  const p=S.prep;if(!p.name){toast('Please add your name first.');return}
+  let t='Call Prep for my NQH Practitioner Readiness Call\n';
+  PREP.forEach(([k,l])=>{t+='\n'+l+'\n'+(p[k]||'-')+'\n'});
+  const n=S.map.n;if(n.situation)t+='\nMy Pattern Map\nWhat keeps happening: '+n.situation+'\nThoughts: '+(n.thought||'-')+'\nFeelings: '+(n.feeling||'-')+'\nEnergy: '+(n.body||'-')+'\nAction: '+(n.action||'-')+'\n';
+  window.open('https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(t),'_blank','noopener');
+}
+
+/* ---------- Tribe ---------- */
+function nextTribe(){const wk=7*864e5,now=Date.now();let d=new Date(CONFIG.tribeFirst).getTime();while(d+60*6e4<now)d+=wk;return new Date(d)}
+function istText(d){return d.toLocaleString('en-IN',{timeZone:'Asia/Kolkata',weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})}
+function renderTribe(){
+  const b=$('#tribeBody');b.replaceChildren();
+  const nx=nextTribe();$('#tribeTileTxt').textContent='Next: '+istText(nx)+' IST';
+  if(!S.unlocked){b.append(lockbox('Morning Healing Tribe'));return}
+  const diff=nx-new Date();const d=Math.max(0,Math.floor(diff/864e5)),hh=Math.max(0,Math.floor(diff%864e5/36e5));
+  b.append(h('div',{class:'card gold'},h('div',{class:'eyebrow'},'Your next session'),h('h3',{},istText(nx)+' IST'),h('p',{class:'small muted'},diff>0?('Starts in '+d+' day'+(d===1?'':'s')+' and '+hh+' hour'+(hh===1?'':'s')+'.'):'Starting now.')));
+  b.append(h('p',{},'52 live Wednesday sessions with Dr. Amaey. Each one is a guided NQH™ healing you receive yourself. Practitioners: this is the best way to feel the method from the inside every week.'));
+  b.append(h('a',{class:'btn rose block',href:CONFIG.tribeUrl,target:'_blank',rel:'noopener'},'Open Miindtraa Academy to join'));
+  b.append(h('button',{class:'btn ghost block',style:'margin-top:10px',type:'button',onclick:ics},'Add all Wednesdays to my calendar'));
+  b.append(h('p',{class:'small muted',style:'margin-top:12px'},'Join from the Miindtraa Academy app or academy.miindtraa.com with the same email or phone you used to buy.'));
+}
+function ics(){
+  const s='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Miindtraa//NQH Practice//EN\r\nBEGIN:VEVENT\r\nUID:tribe-2027@miindtraa.com\r\nDTSTAMP:20261206T000000Z\r\nDTSTART:20270106T020000Z\r\nDTEND:20270106T030000Z\r\nRRULE:FREQ=WEEKLY;BYDAY=WE;COUNT=52\r\nSUMMARY:Morning Healing Tribe with Dr. Amaey (NQH)\r\nDESCRIPTION:Join from the Miindtraa Academy app or academy.miindtraa.com\r\nBEGIN:VALARM\r\nTRIGGER:-PT15M\r\nACTION:DISPLAY\r\nDESCRIPTION:Morning Healing Tribe starts in 15 minutes\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n';
+  const a=h('a',{href:URL.createObjectURL(new Blob([s],{type:'text/calendar'})),download:'Morning-Healing-Tribe.ics'});document.body.append(a);a.click();a.remove();
+}
+
+/* ---------- boot ---------- */
+function renderAll(){renderPass();renderMap();renderLab();renderReset();renderPrep();renderTribe()}
+renderAll();
+const start=(location.hash||'#home').slice(1);go(['home','map','lab','reset','prep','tribe','path'].includes(start)?start:'home');
+window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(v)go(v)});
+</script>
+</body>
+</html>
