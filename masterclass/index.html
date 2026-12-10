@@ -717,6 +717,9 @@ p,li,.voice p,.voice .vs,.lede{text-wrap:pretty}
 .flogos img:first-child{width:48px;height:auto}
 .flogos img:last-child{height:48px;width:auto}
 @media (max-width:600px){.logo .lotus{width:42px}.logo{gap:9px}.logo .lt{font-size:19px}.fusion .nqh-b img{height:40px}}
+
+.js .pains .center .rv,.js .pains .lede{opacity:1;transform:none}
+.zgrid figure{background:#2A2A30}
 @media (max-width:980px){
   .hero .grid,.feature,.case,.nqh-grid,.ws-wrap,.founders,.final,.tech,.books .grid,.aspire,.who-grid{grid-template-columns:1fr;gap:40px}
   .visual{margin:16px auto 0;max-width:340px}
@@ -831,7 +834,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
       <div class="pills"><span>Science-backed</span><span>Neuroscience</span><span>Integration</span></div>
       <p class="sub">Your client leaves lighter. Ten days later she messages, “It happened again.” In the masterclass I'll work through a case with you, live, and show you <b>the session order we use in NQH®</b>, so you know <b>what to work on first</b> and how to explain it to even your most logical client.</p>
       <div class="host">
-        <img src="img/amaey-avatar.jpg" alt="" width="80" height="80">
+        <img src="img/amaey-avatar.jpg" alt="Dr. Amaey A. Parekh" width="80" height="80" fetchpriority="high">
         <p>Live with <b>Dr. Amaey A. Parekh</b><br>Counselling Psychologist, co-creator of NQH®</p>
       </div>
       <div class="buyrow">
@@ -899,8 +902,8 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
     <div class="zoomwall">
       <div class="center"><p class="eyebrow rv">Inside our live sessions</p><h3 class="rv d1">Real people, real rooms, live on Zoom</h3></div>
       <div class="zgrid">
-        <figure class="rv"><img src="img/zoom-live-1.jpg" alt="A live NQH session on Zoom with Dr. Amaey, Pankaj and practitioners" width="1100" height="628" loading="lazy"><figcaption>A live NQH® session with practitioners, both founders on screen</figcaption></figure>
-        <figure class="rv d1"><img src="img/zoom-live-2.jpg" alt="Participants in a guided practice on Zoom with eyes closed" width="1100" height="628" loading="lazy"><figcaption>Eyes closed, in a guided practice, live</figcaption></figure>
+        <figure class="rv"><img src="img/zoom-live-1.jpg" alt="A live NQH session on Zoom with Dr. Amaey, Pankaj and practitioners" width="1100" height="628" decoding="async"><figcaption>A live NQH® session with practitioners, both founders on screen</figcaption></figure>
+        <figure class="rv d1"><img src="img/zoom-live-2.jpg" alt="Participants in a guided practice on Zoom with eyes closed" width="1100" height="628" decoding="async"><figcaption>Eyes closed, in a guided practice, live</figcaption></figure>
       </div>
     </div>
     <div class="trust rv">
@@ -920,7 +923,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
     <div class="center"><p class="pflag rv">8 problems we hear on almost every call</p>
     <h2 id="pain-h" class="rv d1">“I've done every course. <span class="gh">Why is this still happening to me?</span>”</h2>
     <p class="lede rv d2">We recorded more than 50 calls with healers, coaches and therapists this year. These lines kept coming up, almost word for word. If even two of them sound like you, <b class="gt">this masterclass is for you.</b></p></div>
-    <figure class="painshot rv"><img src="img/problem-phone.jpg" alt="A healing practitioner at home, worried, reading a message on her phone" width="1100" height="733" loading="lazy"><div class="bubble" aria-hidden="true"><b>Client</b>Ma'am, it happened again. I thought we fixed this.<small>9:47 PM</small></div></figure>
+    <figure class="painshot rv"><img src="img/problem-phone.jpg" alt="A healing practitioner at home, worried, reading a message on her phone" width="1100" height="733" decoding="async"><div class="bubble" aria-hidden="true"><b>Client</b>Ma'am, it happened again. I thought we fixed this.<small>9:47 PM</small></div></figure>
     <p class="swipe" aria-hidden="true">Swipe to read all 8 →</p>
     <div class="voices">
       <article class="voice rv"><span class="vi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v4H4zM14 15h6v4h-6z"/><path d="M10 8h4M7 11v4"/></svg></span><span class="vn">Problem 1</span><span class="vt">Too many methods, no order</span><q>Aray, yeh bhi seekh liya, yeh bhi seekh liya.</q><p>Every course added a tool. None of them told you which one to use first, for this client.</p><div class="vs"><b>✓ Solved in the masterclass</b>The four-layer order that tells you which method goes first, for this client.</div></article>
@@ -939,7 +942,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
 
 <section class="bg-paper" aria-labelledby="count-h">
   <div class="wrap">
-    <figure class="certpile rv"><img src="img/certificates.jpg" alt="A pile of framed and rolled course certificates on a home study table" width="1100" height="733" loading="lazy"><figcaption><b>The pile keeps growing.</b> The sessions stay the same.</figcaption></figure>
+    <figure class="certpile rv"><img src="img/certificates.jpg" alt="A pile of framed and rolled course certificates on a home study table" width="1100" height="733" decoding="async"><figcaption><b>The pile keeps growing.</b> The sessions stay the same.</figcaption></figure>
     <div class="counter rv" aria-labelledby="count-h">
       <div>
         <h3 id="count-h">How many certificates have you collected? Tap every one.</h3>
@@ -1333,7 +1336,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
       if(!e.isIntersecting)return;var el=e.target;el.classList.add('in');
       el.querySelectorAll('[data-count]').forEach(countUp);if(el.hasAttribute('data-count'))countUp(el);
       io.unobserve(el);
-    })},{threshold:.15,rootMargin:'0px 0px -30px 0px'});
+    })},{threshold:0,rootMargin:'0px 0px 80px 0px'});
     watch.forEach(function(el){io.observe(el)});window.__io=io;
   }else{watch.forEach(function(el){el.classList.add('in')})}
 
@@ -1342,13 +1345,13 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
 
   /* methods marquee and counter */
   var METHODS=['Usui Reiki','Karuna Reiki','Fire Reiki','Money Reiki','Angel Reiki','Lama Fera','Pranic Healing','Theta Healing','EFT or tapping','NLP','Hypnotherapy','ICF coaching','Life coaching','Law of Attraction','Silva Method',"Ho'oponopono",'Access Bars','Sound healing','Crystal healing','Chakra healing','Tarot','Oracle cards','Numerology','Astrology','Vastu','Switchwords','Akashic Records','Past life regression','Family constellation','Inner child healing','Breathwork','Meditation teacher','Yoga','Mindfulness','Counselling','CBT','REBT','Art therapy','Graphology','Bach flower','Aromatherapy','Reflexology','Mudra healing','Pendulum dowsing'];
-    var chips=document.getElementById('chips'),num=document.getElementById('num'),msg=document.getElementById('tallyMsg'),tally=document.querySelector('.tally'),picked=new Set(),starting=false,startBtn;
+    var chips=document.getElementById('chips'),num=document.getElementById('num'),msg=document.getElementById('tallyMsg'),tally=document.querySelector('.tally'),numl=document.querySelector('.numl'),picked=new Set(),starting=false,startBtn;
   function mk(label,cls){var b=document.createElement('button');b.type='button';b.className='chip'+(cls?' '+cls:'');b.textContent=label;b.setAttribute('aria-pressed','false');chips.appendChild(b);return b}
   METHODS.forEach(function(m){var b=mk(m);b.addEventListener('click',function(){starting=false;startBtn.setAttribute('aria-pressed','false');if(picked.has(m)){picked.delete(m);b.setAttribute('aria-pressed','false')}else{picked.add(m);b.setAttribute('aria-pressed','true')}render()})});
   startBtn=mk("None yet, I'm new",'start');
   startBtn.addEventListener('click',function(){starting=!starting;startBtn.setAttribute('aria-pressed',String(starting));if(starting){picked.clear();chips.querySelectorAll('.chip:not(.start)').forEach(function(x){x.setAttribute('aria-pressed','false')});setTimeout(function(){var c=document.getElementById('case');if(c)c.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})},1100)}render()});
   function render(){
-    var n=picked.size;num.textContent=n;num.classList.remove('bump');void num.offsetWidth;num.classList.add('bump');
+    var n=picked.size;num.textContent=n;numl.textContent=n===1?'certificate':'certificates';num.classList.remove('bump');void num.offsetWidth;num.classList.add('bump');
     tally.classList.toggle('omg',n>=5);
     if(starting){msg.textContent="Perfect. You get to learn one method that holds together, instead of collecting ten that don't. Taking you to the sample case.";return}
     if(n===0){msg.textContent='Tap every method you have learnt. If you are new, tap "None yet, I\'m new".';return}
@@ -1475,6 +1478,9 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
     new IntersectionObserver(function(e){finIn=e[0].isIntersecting;upd()},{threshold:.2}).observe(fin);
   }
 })();
+</script>
+<script>
+addEventListener('load',function(){setTimeout(function(){document.querySelectorAll('img[loading="lazy"]').forEach(function(i){i.loading='eager'})},1200)});
 </script>
 </body>
 </html>
