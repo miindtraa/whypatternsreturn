@@ -654,7 +654,8 @@ dialog video{max-height:82vh;width:auto;border-radius:14px;background:#000}
 }
 
 /* v9: pain you can feel, cleaner wrapping */
-h1,h2,h3,.voice .vt,.voice q,.pflag{text-wrap:balance}
+h1,h2,h3,.voice q,.pflag{text-wrap:balance}
+.voice .vt{text-wrap:pretty}
 p,li,.voice p,.voice .vs,.lede{text-wrap:pretty}
 .pains{background:radial-gradient(ellipse 80% 60% at 50% 0%,#B0163F 0%,rgba(176,22,63,0) 70%),linear-gradient(180deg,#5E0B24 0%,#2A0612 100%);color:#F7E6EB;padding:100px 0}
 .pains h2{color:#fff;font-size:clamp(34px,4.2vw,58px);max-width:20em;margin-inline:auto}
@@ -674,6 +675,8 @@ p,li,.voice p,.voice .vs,.lede{text-wrap:pretty}
 @media (max-width:600px){
   .pflag{font-size:11px;letter-spacing:.04em;padding:8px 12px}
   .pains h2{font-size:31px}
+  .voice .vt{font-size:16.5px}
+  .voices{grid-auto-columns:86%}
 }
 
 .zoomwall{margin-top:56px}
@@ -683,6 +686,23 @@ p,li,.voice p,.voice .vs,.lede{text-wrap:pretty}
 .zgrid img{display:block;width:100%;height:auto}
 .zgrid figcaption{padding:12px 16px;color:#EDE3EA;font-size:14px;font-weight:600}
 @media (max-width:600px){.zgrid{grid-template-columns:1fr}}
+
+.certpile{position:relative;margin:0 0 -40px;border-radius:24px;overflow:hidden;height:340px;box-shadow:0 24px 50px rgba(30,16,36,.18)}
+.certpile img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
+.certpile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,16,36,0) 35%,rgba(30,16,36,.82) 100%)}
+.certpile figcaption{position:absolute;left:32px;right:32px;bottom:60px;z-index:1;color:#fff;font:600 clamp(20px,2.4vw,30px)/1.2 var(--serif)}
+.certpile figcaption b{color:var(--gold-l)}
+.certpile+.counter{position:relative;z-index:2;margin-inline:24px}
+@media (max-width:600px){.certpile{height:230px;margin:0 -20px -30px;border-radius:0}.certpile figcaption{left:20px;right:20px;bottom:44px;font-size:21px}.certpile+.counter{margin-inline:0}}
+
+.painshot{position:relative;margin:34px auto 6px;max-width:1000px;border-radius:24px;overflow:hidden;height:400px;box-shadow:0 0 0 3px rgba(241,207,138,.55),0 30px 60px rgba(0,0,0,.5)}
+.painshot img{width:100%;height:100%;object-fit:cover;object-position:40% 30%;display:block}
+.painshot .bubble{position:absolute;right:28px;top:34px;max-width:300px;background:#fff;color:#1E1024;border-radius:16px 16px 16px 4px;padding:12px 16px 20px;font-size:15.5px;line-height:1.4;font-weight:600;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.painshot .bubble b{display:block;font-size:12px;color:#C8204E;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.painshot .bubble small{position:absolute;right:12px;bottom:6px;font-size:11px;color:#8A7A86;font-weight:600}
+@media (max-width:600px){.painshot{height:260px;margin:24px -20px 0;border-radius:0}.painshot img{object-position:35% 30%}.painshot .bubble{right:12px;top:12px;max-width:190px;font-size:13.5px;padding:10px 12px 18px}}
+
+.aspire-img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:18px;margin-top:22px;box-shadow:0 0 0 3px rgba(241,207,138,.6),0 20px 40px rgba(0,0,0,.3)}
 @media (max-width:980px){
   .hero .grid,.feature,.case,.nqh-grid,.ws-wrap,.founders,.final,.tech,.books .grid,.aspire,.who-grid{grid-template-columns:1fr;gap:40px}
   .visual{margin:16px auto 0;max-width:340px}
@@ -886,6 +906,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
     <div class="center"><p class="pflag rv">8 problems we hear on almost every call</p>
     <h2 id="pain-h" class="rv d1">“I've done every course. <span class="gh">Why is this still happening to me?</span>”</h2>
     <p class="lede rv d2">We recorded more than 50 calls with healers, coaches and therapists this year. These lines kept coming up, almost word for word. If even two of them sound like you, <b class="gt">this masterclass is for you.</b></p></div>
+    <figure class="painshot rv"><img src="img/problem-phone.jpg" alt="A healing practitioner at home, worried, reading a message on her phone" width="1100" height="733" loading="lazy"><div class="bubble" aria-hidden="true"><b>Client</b>Ma'am, it happened again. I thought we fixed this.<small>9:47 PM</small></div></figure>
     <p class="swipe" aria-hidden="true">Swipe to read all 8 →</p>
     <div class="voices">
       <article class="voice rv"><span class="vi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v4H4zM14 15h6v4h-6z"/><path d="M10 8h4M7 11v4"/></svg></span><span class="vn">Problem 1</span><span class="vt">Too many methods, no order</span><q>Aray, yeh bhi seekh liya, yeh bhi seekh liya.</q><p>Every course added a tool. None of them told you which one to use first, for this client.</p><div class="vs"><b>✓ Solved in the masterclass</b>The four-layer order that tells you which method goes first, for this client.</div></article>
@@ -904,6 +925,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
 
 <section class="bg-paper" aria-labelledby="count-h">
   <div class="wrap">
+    <figure class="certpile rv"><img src="img/certificates.jpg" alt="A pile of framed and rolled course certificates on a home study table" width="1100" height="733" loading="lazy"><figcaption><b>The pile keeps growing.</b> The sessions stay the same.</figcaption></figure>
     <div class="counter rv" aria-labelledby="count-h">
       <div>
         <h3 id="count-h">How many certificates have you collected? Tap every one.</h3>
@@ -1095,6 +1117,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
       <div>
         <h3>Just starting? This is the best place to begin</h3>
         <p>Many aspiring healers spend years, and a lot of money, collecting courses before they find a method that holds together. You can start with one.</p>
+        <img class="aspire-img" src="img/aspiring.jpg" alt="A new practitioner taking notes during an online class at home" width="1100" height="733" loading="lazy">
       </div>
       <ul>
         <li>See what a complete, science-backed session structure looks like before you pay for any training</li>
