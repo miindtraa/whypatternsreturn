@@ -120,7 +120,7 @@ section{padding:104px 0;position:relative}
 .arch img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
 .chip-f{position:absolute;display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 18px 36px rgba(0,0,0,.3);font-size:13.5px;line-height:1.3;color:var(--ink);animation:bob 6s ease-in-out infinite}
 .chip-f b{display:block;font-size:15px}
-.chip-f.c1{left:-56px;top:20%}.chip-f.c2{right:-30px;bottom:12%;animation-delay:-3s}
+.chip-f.c1{left:-56px;top:20%}.chip-f.c2{right:-30px;bottom:30%;animation-delay:-3s}
 .chip-f img{width:44px}.chip-f .stars{color:var(--gold);letter-spacing:1px}
 @keyframes bob{50%{transform:translateY(-8px)}}
 
@@ -598,6 +598,60 @@ dialog video{max-height:82vh;width:auto;border-radius:14px;background:#000}
   .vcard[aria-hidden="true"]{display:none}
   .metrics span{font-size:13px}
 }
+
+/* v8 */
+.iphm-plate{position:relative;z-index:3;width:min(330px,86%);margin:-34px auto 0;background:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 0 0 2px var(--gold-l),0 20px 40px rgba(0,0,0,.4)}
+.iphm-plate img{display:block;width:100%;height:auto}
+.miphm,.for .fs{display:none}
+.pains{background:#FFF3F5;color:var(--body);padding:96px 0}
+.pains h2{color:var(--ink)}
+.pains .lede{color:var(--body)}
+.pains .mark{background:linear-gradient(transparent 58%,rgba(216,58,110,.3) 58%);color:var(--ink)}
+.pflag{display:inline-block;background:#C8204E;color:#fff;font:800 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:9px 16px;border-radius:999px;margin:0 0 18px;box-shadow:0 8px 20px rgba(200,32,78,.3)}
+.voice{background:#fff;border:1.5px solid #F2C9D5;border-top:0;color:var(--body);box-shadow:0 14px 32px rgba(120,20,50,.1);padding:0 0 18px;overflow:hidden}
+.voice:hover{box-shadow:0 22px 44px rgba(120,20,50,.18);border-color:#E7A3B8}
+.voice .vi{margin:20px 20px 10px;width:44px;height:44px;background:#FCE3EA;color:#C8204E}
+.voice .vn{display:block;background:#C8204E;color:#fff;font:800 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:9px 20px;order:-1}
+.voice .vt{display:block;color:var(--ink);font:800 19px/1.2 var(--sans);text-transform:none;letter-spacing:-.01em;margin:0 20px 10px}
+.voice q{color:#8E1A3F;font:italic 600 18.5px/1.3 var(--serif);margin:0 20px 10px}
+.voice p{color:var(--muted);margin:0 20px;font-size:15px}
+.voice .vs{margin:16px 14px 0;padding:12px 14px;border-top:0;background:#FFF4DE;border:1px solid #F1CF8A;border-radius:12px;color:var(--ink);font-size:14.5px}
+.voice p+.vs{margin-top:auto}
+.voice .vs b{color:#8A6420}
+.pains .src{color:var(--muted)!important}
+.pains .swipe{color:#C8204E}
+.tally .numl{display:block;font:800 13px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.tally.omg .num{color:#C8204E}
+.tally.omg p{font-weight:700}
+.chips{max-height:none}
+.reply .r1,.reply .r2,.reply .r3{display:block}
+.reply .r2{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.reply .r3{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.reply .btn.sm{min-height:46px;padding:10px 20px;font-size:16px;width:auto}
+.reply .next{font-weight:800;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.pillars{margin-top:72px}
+.pillars h3{color:#fff;font:700 clamp(26px,3vw,36px)/1.15 var(--serif);margin:0 auto 10px;max-width:24em}
+.pillars .center>p{color:#D9CAD6;max-width:40em;margin:0 auto}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+.pil{background:#fff;color:var(--body);border-radius:20px;padding:22px 20px;border-top:4px solid var(--gold)}
+.pil .pn{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--night);color:var(--gold-l);font:800 14px/1 var(--sans);margin-bottom:10px}
+.pil b{display:block;font:700 22px/1.15 var(--serif);color:var(--ink);margin-bottom:6px}
+.pil p{margin:0 0 12px;font-size:15px}
+.pil small{display:block;font-size:13.5px;font-weight:700;color:var(--rose);border-top:1px dashed var(--line);padding-top:10px}
+@media (max-width:980px){.pgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){
+  .iphm-plate{display:none}
+  .mhero figcaption{bottom:58px}
+  .miphm{display:block;position:relative;z-index:4;margin:-48px 0 14px 0;background:#fff;border-radius:12px;padding:7px 12px;width:fit-content;box-shadow:0 0 0 2px var(--gold-l)}
+  .miphm img{display:block;height:42px;width:auto}
+  .for .fl{display:none}.for .fs{display:inline}
+  .hero .for{font-size:12px}
+  .pgrid{grid-template-columns:1fr}
+  .pains{padding:64px 0}
+  .counter .tally{order:-1;position:sticky;top:6px;z-index:3;background:#fff;border-radius:16px;padding:10px 8px;box-shadow:0 10px 24px rgba(30,16,36,.12)}
+  .counter .tally .num{font-size:64px}
+  .counter .tally p{min-height:0;font-size:14.5px;margin-top:6px}
+}
 @media (max-width:980px){
   .hero .grid,.feature,.case,.nqh-grid,.ws-wrap,.founders,.final,.tech,.books .grid,.aspire,.who-grid{grid-template-columns:1fr;gap:40px}
   .visual{margin:16px auto 0;max-width:340px}
@@ -705,9 +759,10 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
         <span class="mh-rate"><b>5.0 ★</b> Google</span>
         <figcaption><b>Live with Dr. Amaey A. Parekh</b>Counselling Psychologist · Co-creator of NQH®</figcaption>
       </figure>
-      <p class="for">For healers, coaches, therapists and aspiring practitioners</p>
-      <h1>Why do the same problems keep coming back, <em>even after healing?</em></h1>
-      <p class="msub">Your client leaves lighter. Ten days later she messages, “It happened again.” In the masterclass you'll see why, and what to work on first.</p>
+      <div class="miphm"><img src="img/iphm.png" alt="IPHM Accredited Training Provider" width="360" height="98"></div>
+      <p class="for"><span class="fl">For healers, coaches, therapists and aspiring practitioners</span><span class="fs">For healers, coaches, therapists and new practitioners</span></p>
+            <h1>Why do the same problems keep coming back, <em>even after healing?</em></h1>
+      <p class="msub">Your client leaves lighter. Ten days later: “It happened again.” Here's why, and what to work on first.</p>
       <div class="pills"><span>Science-backed</span><span>Neuroscience</span><span>Integration</span></div>
       <p class="sub">Your client leaves lighter. Ten days later she messages, “It happened again.” In the masterclass I'll work through a case with you, live, and show you <b>the session order we use in NQH®</b>, so you know <b>what to work on first</b> and how to explain it to even your most logical client.</p>
       <div class="host">
@@ -719,17 +774,12 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
         <p class="when-line"><span data-run="label">3 January 2027</span>10 AM to 1 PM IST · Live on Zoom</p>
       </div>
       <a class="btn" href="#checkout" data-checkout>Save my seat <span class="arr" aria-hidden="true">→</span></a>
-      <ul class="checks">
-        <li>Joining details by email right after you pay</li>
-        <li>Live and practical with Dr. Amaey</li>
-        <li>Your own Pattern Map included</li>
-      </ul>
       <p class="cred"><span><span class="star" aria-hidden="true">★</span>5.0 on Google</span><span><i aria-hidden="true"></i>500+ practitioners trained</span><span><i aria-hidden="true"></i>IPHM-accredited</span></p>
     </div>
     <div class="visual" aria-hidden="true">
       
       <div class="arch"><picture><source media="(max-width:600px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img src="img/amaey.jpg" alt="" width="900" height="1125" fetchpriority="high"></picture></div>
-      <div class="chip-f c1"><img src="img/iphm.png" alt=""><div><b>IPHM</b>accredited provider</div></div>
+            <div class="iphm-plate"><img src="img/iphm.png" alt="IPHM Accredited Training Provider" width="360" height="98"></div>
       <div class="chip-f c2"><div><span class="stars">★★★★★</span><b>5.0 on Google</b>500+ practitioners trained</div></div>
     </div>
   </div>
@@ -793,21 +843,21 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
 </section>
 
 <!-- PAIN -->
-<section class="pains" aria-labelledby="pain-h">
+<section class="pains" id="problems" aria-labelledby="pain-h">
   <div class="wrap">
-    <div class="center"><p class="eyebrow rv">The problems, in their own words</p>
+    <div class="center"><p class="pflag rv">8 problems we hear on almost every call</p>
     <h2 id="pain-h" class="rv d1">What practitioners tell us on <span class="mark">almost every call</span></h2>
     <p class="lede rv d2">We recorded more than 50 calls with healers, coaches and therapists this year. These lines kept coming up, almost word for word. If even two of them sound like you, this masterclass is for you.</p></div>
     <p class="swipe" aria-hidden="true">Swipe to read all 8 →</p>
     <div class="voices">
-      <article class="voice rv"><span class="vi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v4H4zM14 15h6v4h-6z"/><path d="M10 8h4M7 11v4"/></svg></span><span class="vt">Too many methods, no order</span><q>Aray, yeh bhi seekh liya, yeh bhi seekh liya.</q><p>Every course added a tool. None of them told you which one to use first, for this client.</p><div class="vs"><b>In the masterclass</b>The four-layer order that tells you which method goes first, for this client.</div></article>
-      <article class="voice rv d1"><span class="vi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9z"/><path d="M7 5H5v15h14V5h-2"/><path d="M8 11h8M8 15h5"/></svg></span><span class="vt">No blueprint for the session</span><q>If you suddenly ask me what to do, I'm like blank.</q><p>You know the techniques. What happens in session one, two and three is still a guess.</p><div class="vs"><b>In the masterclass</b>Your own Pattern Map, filled in live. Use it as the plan for session one with any client.</div></article>
-      <article class="voice rv d2"><span class="vi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5C6 4 9 4 12 6c3-2 6-2 9-.5V19c-3-1.5-6-1.5-9 .5-3-2-6-2-9-.5z"/><path d="M12 6v13.5"/></svg></span><span class="vt">Theory, not practice</span><q>My training was surface level.</q><p>You watched demos. Nobody watched you work a real case and told you what to change.</p><div class="vs"><b>In the masterclass</b>You work a full case yourself, step by step, with Dr. Amaey guiding you.</div></article>
-      <article class="voice rv d3"><span class="vi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.8v.5"/><path d="M12 16.8v.2"/></svg></span><span class="vt">Logical clients don't buy in</span><q>The language of psychology and energy work is completely separate.</q><p>A doctor or an engineer asks how it works, and your answer doesn't satisfy them, or you.</p><div class="vs"><b>In the masterclass</b>The psychology and neuroscience behind each layer, in words a logical client accepts.</div></article>
-      <article class="voice rv"><span class="vi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/></svg></span><span class="vt">On your own after the course</span><q>Is there any support in the actual doing part of it?</q><p>The course ends. Your first difficult client comes after that, when there's no one left to ask.</p><div class="vs"><b>In the masterclass</b>Bring one real client question and ask Dr. Amaey live.</div></article>
-      <article class="voice rv d1"><span class="vi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.7"/><path d="M4 4v4h4"/></svg></span><span class="vt">Clients don't follow through</span><q>Sirf NLP kaam nahi karega.</q><p>The client agrees to the plan in the session and doesn't do it at home. Talking isn't reaching it.</p><div class="vs"><b>In the masterclass</b>Why a clear plan stalls in feelings and the body, and what to work on there.</div></article>
-      <article class="voice rv d2"><span class="vi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg></span><span class="vt">Paying to learn, again</span><q>I'm just investing, investing and investing. And I'm not even getting clients.</q><p>Each new certificate looks like the missing piece. A few months later, your sessions look the same.</p><div class="vs"><b>In the masterclass</b>See exactly which layer your current methods leave open, before you buy another course.</div></article>
-      <article class="voice rv d3"><span class="vi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h10M7 9h10M7 5c5 0 6 2 6 4s-2 4-6 4l7 6"/></svg></span><span class="vt">Charging feels wrong</span><q>If I'm charging people, is it like I'm asking for money I shouldn't?</q><p>When you can't explain what you do, a fair fee feels like asking for a favour.</p><div class="vs"><b>In the masterclass</b>A clear way to explain what you do, which makes your fee easier to say out loud.</div></article>
+      <article class="voice rv"><span class="vi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v4H4zM14 15h6v4h-6z"/><path d="M10 8h4M7 11v4"/></svg></span><span class="vn">Problem 1</span><span class="vt">Too many methods, no order</span><q>Aray, yeh bhi seekh liya, yeh bhi seekh liya.</q><p>Every course added a tool. None of them told you which one to use first, for this client.</p><div class="vs"><b>✓ Solved in the masterclass</b>The four-layer order that tells you which method goes first, for this client.</div></article>
+      <article class="voice rv d1"><span class="vi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9z"/><path d="M7 5H5v15h14V5h-2"/><path d="M8 11h8M8 15h5"/></svg></span><span class="vn">Problem 2</span><span class="vt">No blueprint for the session</span><q>If you suddenly ask me what to do, I'm like blank.</q><p>You know the techniques. What happens in session one, two and three is still a guess.</p><div class="vs"><b>✓ Solved in the masterclass</b>Your own Pattern Map, filled in live. Use it as the plan for session one with any client.</div></article>
+      <article class="voice rv d2"><span class="vi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5C6 4 9 4 12 6c3-2 6-2 9-.5V19c-3-1.5-6-1.5-9 .5-3-2-6-2-9-.5z"/><path d="M12 6v13.5"/></svg></span><span class="vn">Problem 3</span><span class="vt">Theory, not practice</span><q>My training was surface level.</q><p>You watched demos. Nobody watched you work a real case and told you what to change.</p><div class="vs"><b>✓ Solved in the masterclass</b>You work a full case yourself, step by step, with Dr. Amaey guiding you.</div></article>
+      <article class="voice rv d3"><span class="vi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.8v.5"/><path d="M12 16.8v.2"/></svg></span><span class="vn">Problem 4</span><span class="vt">Logical clients don't buy in</span><q>The language of psychology and energy work is completely separate.</q><p>A doctor or an engineer asks how it works, and your answer doesn't satisfy them, or you.</p><div class="vs"><b>✓ Solved in the masterclass</b>The psychology and neuroscience behind each layer, in words a logical client accepts.</div></article>
+      <article class="voice rv"><span class="vi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/></svg></span><span class="vn">Problem 5</span><span class="vt">On your own after the course</span><q>Is there any support in the actual doing part of it?</q><p>The course ends. Your first difficult client comes after that, when there's no one left to ask.</p><div class="vs"><b>✓ Solved in the masterclass</b>Bring one real client question and ask Dr. Amaey live.</div></article>
+      <article class="voice rv d1"><span class="vi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.7"/><path d="M4 4v4h4"/></svg></span><span class="vn">Problem 6</span><span class="vt">Clients don't follow through</span><q>Sirf NLP kaam nahi karega.</q><p>The client agrees to the plan in the session and doesn't do it at home. Talking isn't reaching it.</p><div class="vs"><b>✓ Solved in the masterclass</b>Why a clear plan stalls in feelings and the body, and what to work on there.</div></article>
+      <article class="voice rv d2"><span class="vi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg></span><span class="vn">Problem 7</span><span class="vt">Paying to learn, again</span><q>I'm just investing, investing and investing. And I'm not even getting clients.</q><p>Each new certificate looks like the missing piece. A few months later, your sessions look the same.</p><div class="vs"><b>✓ Solved in the masterclass</b>See exactly which layer your current methods leave open, before you buy another course.</div></article>
+      <article class="voice rv d3"><span class="vi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h10M7 9h10M7 5c5 0 6 2 6 4s-2 4-6 4l7 6"/></svg></span><span class="vn">Problem 8</span><span class="vt">Charging feels wrong</span><q>If I'm charging people, is it like I'm asking for money I shouldn't?</q><p>When you can't explain what you do, a fair fee feels like asking for a favour.</p><div class="vs"><b>✓ Solved in the masterclass</b>A clear way to explain what you do, which makes your fee easier to say out loud.</div></article>
     </div>
     <div class="bridge rv"><p>When I listen back to these calls, it's the same thing every time. People have tools. Nobody gave them an order for using them. NQH® is that order, and in the masterclass you'll use it on a case, live.</p><a class="btn" href="#checkout" data-checkout>Save my seat · ₹96 + GST <span class="arr" aria-hidden="true">→</span></a></div>
     <p class="src" style="text-align:center;color:#B9A6B6;margin-top:18px">Lines in quotes are from practitioners on our recorded calls, shared without names.</p>
@@ -818,31 +868,31 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
   <div class="wrap">
     <div class="counter rv" aria-labelledby="count-h">
       <div>
-        <h3 id="count-h">How many have you learnt? Tap each one.</h3>
+        <h3 id="count-h">How many certificates have you collected? Tap every one.</h3>
         <p class="help">We open every live session with this. Be honest, nobody's watching.</p>
         <div class="chips" id="chips"></div>
       </div>
       <div class="tally" aria-live="polite">
-        <span class="num" id="num">0</span>
-        <p id="tallyMsg">Tap the methods you know. If you haven't learnt any yet, tap "Just starting".</p>
+        <span class="num" id="num">0</span><span class="numl">certificates</span>
+        <p id="tallyMsg">Tap every method you have learnt. If you are new, tap "None yet, I'm new".</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- CASE STUDY -->
-<section class="bg-rose" aria-labelledby="case-h">
+<section class="bg-rose" id="case" aria-labelledby="case-h">
   <div class="wrap case">
     <div class="casenote rv">
-      <div class="head"><b>Case study: Meera, 34</b><span>Fictional teaching case</span></div>
+      <div class="head"><b>Sample case</b><span>Woman, 34 · not a real client</span></div>
       <p>First session went well. She left saying she felt light and calm for the first time in weeks.</p>
       <p>Ten days later she writes:</p>
       <p class="said">“It happened again. My manager asked me to take on one more project and I said yes before he finished the sentence. Then the guilt, the tight chest, and I was angry with myself all night. Why isn’t it holding?”</p>
       <p>She knows what she wants. She has decided many times to say no. Her yes still comes out first.</p>
-      <p class="fine">A fictional case built for teaching, not a real client. You'll work through it live.</p>
+      <p class="fine">A sample case built for teaching. You'll work through it live.</p>
     </div>
     <div class="rv d1">
-      <p class="eyebrow">Live case study</p>
+      <p class="eyebrow">Try it on a sample case</p>
       <h2 id="case-h">What would you explore first, before choosing a technique?</h2>
       <p style="margin-bottom:18px">Pick one. Every answer is a real starting point practitioners use.</p>
       <div class="picks" role="group" aria-label="Your first move in the case study">
@@ -857,7 +907,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
 </section>
 
 <!-- NQH: the real solution -->
-<section class="nqh bg-dark" aria-labelledby="nqh-h">
+<section class="nqh bg-dark" id="nqh" aria-labelledby="nqh-h">
   <div class="wrap">
     <div class="center">
       <p class="eyebrow rv">What we built</p>
@@ -899,12 +949,15 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
       </div>
     </div>
     <p class="nqh-quote rv">“You can’t fix a 3‑body problem with a 1‑body tool.”<cite>A line we use in every live training room</cite></p>
-    <div class="tech rv">
-      <div>
-        <h3>16 named techniques, taught in IPHM-accredited training</h3>
-        <p>In the masterclass you experience one guided NQH® reset. Certification teaches all 16, with practice and feedback.</p>
+    <div class="pillars">
+      <div class="center"><p class="eyebrow rv">Integration</p><h3 class="rv d1">How NQH® joins what you already know: four pillars</h3>
+      <p class="rv d2">Each pillar takes in methods you may already practise, so they work together in one session instead of side by side.</p></div>
+      <div class="pgrid">
+        <div class="pil rv"><span class="pn">1</span><b>Mind-Brain Synergy</b><p>Thoughts, beliefs and how the brain learns a new response.</p><small>Joins: counselling, CBT, NLP, hypnotherapy</small></div>
+        <div class="pil rv d1"><span class="pn">2</span><b>Emotional Mastery</b><p>The feelings that drive the pattern, felt and let go safely.</p><small>Joins: EFT, inner child work, Ho'oponopono, breathwork</small></div>
+        <div class="pil rv d2"><span class="pn">3</span><b>Energetic Alignment</b><p>The body and the chakras, where the pattern is held.</p><small>Joins: Reiki, pranic healing, theta, sound healing</small></div>
+        <div class="pil rv d3"><span class="pn">4</span><b>Manifestation Dynamics</b><p>Action and identity, so the change shows up in daily life.</p><small>Joins: life coaching, ICF coaching, Law of Attraction</small></div>
       </div>
-      <div class="tchips"><span class="sig">4R signature sequence</span><span>FFT™</span><span>ERT™</span><span>MCR™</span><span>Quantum Dig 6™</span><span>Sedona Flow Loop</span><span>7 Switch Codes™</span><span>and more</span></div>
     </div>
   </div>
 </section>
@@ -1119,7 +1172,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
       <div class="tear" aria-hidden="true"></div>
       <p class="inc-h">How the three hours run</p>
       <ol class="inc run">
-        <li>Meera's case, worked through on all four layers</li>
+        <li>A sample case, worked through on all four layers</li>
         <li>An 8-minute guided NQH® reset, on yourself</li>
         <li>Your own Pattern Map, filled in live</li>
         <li>Your questions, answered live by Dr. Amaey</li>
@@ -1213,19 +1266,21 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
 
 
   /* methods marquee and counter */
-  var METHODS=['Reiki','Tarot','Theta Healing','NLP','EFT or tapping','Pranic Healing','Access Bars','Sound healing','Hypnotherapy','CBT','Counselling','Life coaching','Akashic Records',"Ho'oponopono",'Crystal healing','Past life regression','Breathwork','Law of Attraction'];
-    var chips=document.getElementById('chips'),num=document.getElementById('num'),msg=document.getElementById('tallyMsg'),picked=new Set(),starting=false,startBtn;
+  var METHODS=['Usui Reiki','Karuna Reiki','Fire Reiki','Money Reiki','Angel Reiki','Lama Fera','Pranic Healing','Theta Healing','EFT or tapping','NLP','Hypnotherapy','ICF coaching','Life coaching','Law of Attraction','Silva Method',"Ho'oponopono",'Access Bars','Sound healing','Crystal healing','Chakra healing','Tarot','Oracle cards','Numerology','Astrology','Vastu','Switchwords','Akashic Records','Past life regression','Family constellation','Inner child healing','Breathwork','Meditation teacher','Yoga','Mindfulness','Counselling','CBT','REBT','Art therapy','Graphology','Bach flower','Aromatherapy','Reflexology','Mudra healing','Pendulum dowsing'];
+    var chips=document.getElementById('chips'),num=document.getElementById('num'),msg=document.getElementById('tallyMsg'),tally=document.querySelector('.tally'),picked=new Set(),starting=false,startBtn;
   function mk(label,cls){var b=document.createElement('button');b.type='button';b.className='chip'+(cls?' '+cls:'');b.textContent=label;b.setAttribute('aria-pressed','false');chips.appendChild(b);return b}
   METHODS.forEach(function(m){var b=mk(m);b.addEventListener('click',function(){starting=false;startBtn.setAttribute('aria-pressed','false');if(picked.has(m)){picked.delete(m);b.setAttribute('aria-pressed','false')}else{picked.add(m);b.setAttribute('aria-pressed','true')}render()})});
-  startBtn=mk('Just starting','start');
-  startBtn.addEventListener('click',function(){starting=!starting;startBtn.setAttribute('aria-pressed',String(starting));if(starting){picked.clear();chips.querySelectorAll('.chip:not(.start)').forEach(function(x){x.setAttribute('aria-pressed','false')})}render()});
+  startBtn=mk("None yet, I'm new",'start');
+  startBtn.addEventListener('click',function(){starting=!starting;startBtn.setAttribute('aria-pressed',String(starting));if(starting){picked.clear();chips.querySelectorAll('.chip:not(.start)').forEach(function(x){x.setAttribute('aria-pressed','false')});setTimeout(function(){var c=document.getElementById('case');if(c)c.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})},1100)}render()});
   function render(){
     var n=picked.size;num.textContent=n;num.classList.remove('bump');void num.offsetWidth;num.classList.add('bump');
-    if(starting){msg.textContent="Good. You get to start with one method that holds together, instead of collecting ten that don't.";return}
-    if(n===0){msg.textContent='Tap the methods you know. If you haven\'t learnt any yet, tap "Just starting".';return}
-    if(n<4){msg.textContent=n+(n==1?' method':' methods')+' so far. In the class you\'ll see which of the four layers they reach, and which one they leave open.';return}
-    if(n<8){msg.textContent=n+' methods. Plenty of tools. What\'s missing is the order to use them in.';return}
-    msg.textContent=n+' methods. You\'re in good company: in our live rooms the number usually lands between 8 and 16.';
+    tally.classList.toggle('omg',n>=6);
+    if(starting){msg.textContent="Perfect. You get to learn one method that holds together, instead of collecting ten that don't. Taking you to the sample case.";return}
+    if(n===0){msg.textContent='Tap every method you have learnt. If you are new, tap "None yet, I\'m new".';return}
+    if(n<3){msg.textContent=n+(n==1?' certificate':' certificates')+' so far. Keep tapping, most people are surprised by their own number.';return}
+    if(n<6){msg.textContent=n+' certificates. That is '+n+' different ways to start a session, and still no order for using them.';return}
+    if(n<10){msg.textContent=n+' certificates! Be honest: when did you last use more than two of them with the same client?';return}
+    msg.textContent=n+' certificates! You don\'t need certificate number '+(n+1)+'. You need the order that joins the '+n+' you already have.';
   }
 
   /* case study first move */
@@ -1240,8 +1295,8 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
   picks.forEach(function(b){b.addEventListener('click',function(){
     picks.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
     reply.hidden=false;reply.style.animation='none';void reply.offsetWidth;reply.style.animation='';
-    reply.innerHTML=REPLY[b.getAttribute('data-k')]+' Keep your answer. You\'ll write it down live and see how it holds up as each layer is revealed. <a class="mcta" href="#checkout" data-checkout>Save my seat →</a>';wireCheckout(reply);
-    track('D2_MeeraPick',{door:'d2',pick:b.getAttribute('data-k')});
+    reply.innerHTML='<span class="r1">'+REPLY[b.getAttribute('data-k')]+'</span><span class="r2"><b>Here is the catch.</b> Every one of the four is a right place to start, and none of them holds on its own. Her pattern runs on all four layers at once, so working on one gives relief, not change. In the masterclass you\'ll see the order we work them in.</span><span class="r3"><a class="btn sm" href="#checkout" data-checkout>Save my seat · ₹96 + GST</a><a class="next" href="#nqh">See how NQH® joins all four ↓</a></span>';wireCheckout(reply);
+    track('D2_CasePick',{door:'d2',pick:b.getAttribute('data-k')});
   })});
 
   /* NQH layer map */
@@ -1292,8 +1347,8 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
   var WINS=[
     {img:'pratusha',h:'“Best decision to get certified with NQH”',n:'Pratusha',note:'Happy every time she delivers a session'},
     {img:'aarti',h:'Scored 25/25 on the NQH® Level 1 assessment',n:'Aarti Bharj',note:'“I feel I have changed so much in 1 month”'},
-    {img:'soma',h:'Her client signed up for 5 more sessions',n:'Soma',note:'After one session using FFT and grounding'},
-    {img:'vanita',h:'Daily FFT practice made a positive difference',n:'Vanita',note:'Two sessions into her training'},
+    {img:'soma',h:'Her client signed up for 5 more sessions',n:'Soma',note:'After one NQH® session'},
+    {img:'vanita',h:'Daily NQH® practice made a positive difference',n:'Vanita',note:'Two sessions into her training'},
     {img:'sukanya',h:'“This framework makes it very easy to follow”',n:'Sukanya Vivek',note:'Her client booked a 12-week journey'},
     {img:'shilpaa',h:'A client booked a full 12-session package',n:'Shilpaa Chogle',note:'After seeing her videos'},
     {img:'anuusha',h:'A new long-term coaching client',n:'Anuusha Chekodu',note:'Career and money coaching',short:true}
