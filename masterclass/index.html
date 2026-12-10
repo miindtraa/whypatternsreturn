@@ -528,6 +528,35 @@ dialog video{max-height:82vh;width:auto;border-radius:14px;background:#000}
   .hero .for{border:0;background:none;padding:0;margin:0 0 8px;font-size:12.5px;letter-spacing:.01em}
   .hero h1{font-size:32px}
 }
+
+/* v5: call-voice cards, micro CTAs, handholding */
+.voices{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:30px 0 26px}
+.voice{background:#fff;border:1px solid var(--line);border-top:4px solid var(--rose);border-radius:18px;padding:22px 20px;box-shadow:0 12px 28px rgba(30,16,36,.07);transition:transform .25s var(--ease),box-shadow .25s}
+.voice:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(30,16,36,.12)}
+.voice .vt{display:block;font:800 12.5px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--rose);margin-bottom:10px}
+.voice q{display:block;font:700 21px/1.22 var(--serif);color:var(--ink);margin-bottom:10px}
+.voice p{margin:0;font-size:15px;color:var(--muted)}
+.swipe{display:none}
+.bridge{max-width:46em;font-size:18px;background:var(--night);color:#E8DCE6;border-radius:18px;padding:22px 26px;margin:0 0 56px}
+.bridge b{color:var(--gold-l)}
+.mcta{display:inline-block;margin-top:14px;font-weight:800;color:var(--gold-l);text-decoration:underline;text-underline-offset:4px}
+.reply .mcta{color:var(--rose);display:block}
+.hold{margin-top:22px;border:1.5px solid rgba(201,151,63,.45);background:#FFFBF3;border-radius:18px;padding:20px 22px}
+.hold-h{font:700 22px/1.2 var(--serif);color:var(--ink);margin:0 0 10px}
+.hold ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.hold li{font-size:15px;padding-left:22px;position:relative;color:var(--muted)}
+.hold li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
+.hold li b{color:var(--ink)}
+.cmp .n{font-size:14px;letter-spacing:.02em}
+.cmp .y{font-size:15px}
+@media (max-width:980px){.voices{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){
+  .voices{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;margin:24px -20px 20px;padding:4px 20px 14px;-webkit-overflow-scrolling:touch}
+  .voice{scroll-snap-align:start}
+  .swipe{display:block;margin:18px 0 -10px;font-size:13px;font-weight:800;color:var(--rose)}
+  .voice q{font-size:20px}
+  .bridge{font-size:16.5px;padding:20px}
+}
 @media (max-width:980px){
   .hero .grid,.feature,.case,.nqh-grid,.ws-wrap,.founders,.final,.tech,.books .grid,.aspire,.who-grid{grid-template-columns:1fr;gap:40px}
   .visual{margin:16px auto 0;max-width:340px}
@@ -626,7 +655,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
 <header class="hero" id="top">
   <div class="wrap brand">
     <a class="logo" href="#top" aria-label="Miindtraa">MIINDTRAA<span>School of Healing &amp; Training</span></a>
-    <a class="mini" href="#checkout" data-checkout>Join for ₹96</a>
+    <a class="mini" href="#checkout" data-checkout>Join · ₹96 + GST</a>
   </div>
   <div class="wrap grid">
     <div>
@@ -638,7 +667,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
       <p class="for">For healers, coaches, therapists and aspiring practitioners</p>
       <h1>Why do the same problems keep coming back, <em>even after healing?</em></h1>
       <div class="pills"><span>Science-backed</span><span>Neuroscience</span><span>Integration</span></div>
-      <p class="sub">Your client feels lighter after the session. Ten days later, the same pattern is back. In this live masterclass you'll see <b>why it happens</b>, and how NQH™ <b>integrates psychology, neuroscience and energy work</b> so the change has somewhere to hold.</p>
+      <p class="sub">Your client leaves lighter. Ten days later she messages, “It happened again.” On Sunday I'll work through a case with you, live, and show you <b>the session order we use in NQH™</b>, so you know <b>what to work on first</b> and how to explain it to even your most logical client.</p>
       <div class="host">
         <img src="img/amaey-avatar.jpg" alt="" width="80" height="80">
         <p>Live with <b>Dr. Amaey A. Parekh</b><br>Counselling Psychologist, co-creator of NQH™</p>
@@ -724,15 +753,21 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
 <!-- PAIN -->
 <section class="bg-paper" aria-labelledby="pain-h">
   <div class="wrap">
-    <p class="eyebrow rv">The hardest moment in practice</p>
-    <h2 id="pain-h" class="rv d1">Your client felt better. <span class="mark">Then it came back.</span></h2>
-    <p class="lede rv d2">You did the session well. The relief was real. And still the same message arrives: “It happened again.” Here's what that quietly costs you.</p>
-    <div class="costs">
-      <div class="cost rv"><b>Clients drift away</b><p>They stop booking after a few sessions, without telling you why.</p></div>
-      <div class="cost rv d1"><b>You doubt yourself</b><p>You start wondering if you're good enough at this work.</p></div>
-      <div class="cost rv d2"><b>One more course</b><p>The next certificate starts to look like the missing piece.</p></div>
-      <div class="cost rv d3"><b>Fees stay low</b><p>It's hard to charge well when results don't hold.</p></div>
+    <p class="eyebrow rv">From our calls</p>
+    <h2 id="pain-h" class="rv d1">What practitioners tell us on <span class="mark">almost every call</span></h2>
+    <p class="lede rv d2">We recorded more than 50 calls with healers, coaches and therapists this year. These lines kept coming up, almost word for word. If two of them sound like you, Sunday is for you.</p>
+    <p class="swipe" aria-hidden="true">Swipe to read all 8 →</p>
+    <div class="voices">
+      <article class="voice rv"><span class="vt">Too many methods, no order</span><q>Aray, yeh bhi seekh liya, yeh bhi seekh liya.</q><p>Every course added a tool. None of them told you which one to use first, for this client.</p></article>
+      <article class="voice rv d1"><span class="vt">No blueprint for the session</span><q>If you suddenly ask me what to do, I'm like blank.</q><p>You know the techniques. What happens in session one, two and three is still a guess.</p></article>
+      <article class="voice rv d2"><span class="vt">Theory, not practice</span><q>My training was surface level.</q><p>You watched demos. Nobody watched you work a real case and told you what to change.</p></article>
+      <article class="voice rv d3"><span class="vt">Logical clients don't buy in</span><q>The language of psychology and energy work is completely separate.</q><p>A doctor or an engineer asks how it works, and your answer doesn't satisfy them, or you.</p></article>
+      <article class="voice rv"><span class="vt">On your own after the course</span><q>Is there any support in the actual doing part of it?</q><p>The course ends. Your first difficult client comes after that, when there's no one left to ask.</p></article>
+      <article class="voice rv d1"><span class="vt">Clients don't follow through</span><q>Sirf NLP kaam nahi karega.</q><p>The client agrees to the plan in the session and doesn't do it at home. Talking isn't reaching it.</p></article>
+      <article class="voice rv d2"><span class="vt">Paying to learn, again</span><q>I'm just investing, investing and investing. And I'm not even getting clients.</q><p>Each new certificate looks like the missing piece. A few months later, your sessions look the same.</p></article>
+      <article class="voice rv d3"><span class="vt">Charging feels wrong</span><q>If I'm charging people, is it like I'm asking for money I shouldn't?</q><p>When you can't explain what you do, a fair fee feels like asking for a favour.</p></article>
     </div>
+    <p class="bridge rv">Under all eight sits the same gap: <b>no single map of the client</b>. You have tools. You don't have an order for them. That order is what NQH™ gives you, and what you'll use live on Sunday.</p>
     <h3 class="rv" style="font:700 30px/1.15 var(--serif);margin-bottom:16px">Which one sounds like you?</h3>
     <div class="tabs rv" role="tablist" aria-label="Which describes you">
       <button class="tab" role="tab" aria-selected="true" data-p="healer">I'm a healer</button>
@@ -742,9 +777,9 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
     </div>
     <div class="panel rv" id="panel" role="tabpanel" aria-live="polite">
       <div class="pain"><small>What we hear on our calls</small><q id="pq"></q><p id="pp"></p></div>
-      <div class="fix"><small>The real solution</small><h3 id="fh"></h3><p id="fp"></p></div>
+      <div class="fix"><small>What changes with NQH™</small><h3 id="fh"></h3><p id="fp"></p><a class="mcta" href="#checkout" data-checkout>See it worked through live on Sunday →</a></div>
     </div>
-    <p class="src">Quotes are from practitioners on our calls, shared without names.</p>
+    <p class="src">Lines in quotes are from practitioners on our recorded calls, shared without names.</p>
 
     <div class="marquee" aria-hidden="true"><div class="mq" id="mq"></div></div>
     <div class="counter rv" aria-labelledby="count-h">
@@ -793,7 +828,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
     <div class="center">
       <p class="eyebrow rv">The real solution</p>
       <h2 id="nqh-h" class="rv d1" style="color:#fff">NQH™ is the missing layer that ties your methods together</h2>
-      <p class="lede rv d2">Neurochakra Quantum Healing™ was built by two counselling psychologists after more than 35 modalities between them. It reads every pattern on four layers and works on them in a set order. Your modality stays. NQH™ gives it a map.</p>
+      <p class="lede rv d2">Neurochakra Quantum Healing™ is what the two of us built after training in more than 35 modalities. It reads a pattern on four layers, thoughts, feelings, energy and action, and works on them in a set order. You keep your modality. NQH™ shows you where it fits in the session.</p>
     </div>
     <div class="science">
       <div class="rv"><b>Science-backed</b><p>Grounded in psychology and how the brain and nervous system learn, so you can explain your work to the most logical client.</p></div>
@@ -833,7 +868,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
     <div class="tech rv">
       <div>
         <h3>16 named techniques, taught in IPHM-accredited training</h3>
-        <p>In the masterclass you experience one guided NQH™ practice. These are some of what certified practitioners learn.</p>
+        <p>On Sunday you experience one guided NQH™ reset. Certification teaches all 16, with practice and feedback.</p>
       </div>
       <div class="tchips"><span class="sig">4R signature sequence</span><span>FFT™</span><span>ERT™</span><span>MCR™</span><span>Quantum Dig 6™</span><span>Sedona Flow Loop</span><span>7 Switch Codes™</span><span>and more</span></div>
     </div>
@@ -848,11 +883,11 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
       <table class="cmp">
         <thead><tr><th scope="col">What you need</th><th scope="col">One more certificate course</th><th scope="col">Business or marketing coaching</th><th scope="col" class="us">NQH™ Action Masterclass</th></tr></thead>
         <tbody>
-          <tr><td>Shows you why a pattern returns after a good session</td><td><span class="n">✕</span></td><td><span class="n">✕</span></td><td class="us"><span class="y">✓</span></td></tr>
-          <tr><td>Works on thoughts, feelings, energy and action together</td><td><span class="m">Usually one layer</span></td><td><span class="n">✕</span></td><td class="us"><span class="y">✓</span></td></tr>
-          <tr><td>Grounded in psychology and neuroscience</td><td><span class="m">Varies</span></td><td><span class="n">✕</span></td><td class="us"><span class="y">✓</span></td></tr>
-          <tr><td>Joins the methods you already know</td><td><span class="n">✕</span></td><td><span class="n">✕</span></td><td class="us"><span class="y">✓</span></td></tr>
-          <tr><td>You practise on a real case structure, live</td><td><span class="m">Sometimes</span></td><td><span class="n">✕</span></td><td class="us"><span class="y">✓</span></td></tr>
+          <tr><td>Shows you why a pattern returns after a good session</td><td><span class="n">No</span></td><td><span class="n">No</span></td><td class="us"><span class="y">✓ Yes</span></td></tr>
+          <tr><td>Works on thoughts, feelings, energy and action together</td><td><span class="m">Usually one layer</span></td><td><span class="n">No</span></td><td class="us"><span class="y">✓ Yes</span></td></tr>
+          <tr><td>Grounded in psychology and neuroscience</td><td><span class="m">Varies</span></td><td><span class="n">No</span></td><td class="us"><span class="y">✓ Yes</span></td></tr>
+          <tr><td>Joins the methods you already know</td><td><span class="n">No</span></td><td><span class="n">No</span></td><td class="us"><span class="y">✓ Yes</span></td></tr>
+          <tr><td>You practise on a real case structure, live</td><td><span class="m">Sometimes</span></td><td><span class="n">No</span></td><td class="us"><span class="y">✓ Yes</span></td></tr>
           <tr><td>What it asks of you</td><td><span class="m">Weeks, and a course fee</span></td><td><span class="m">Monthly fees</span></td><td class="us"><b>One Sunday morning, ₹96 + GST</b></td></tr>
         </tbody>
       </table>
@@ -877,8 +912,8 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
       </div>
       <div class="out rv d2">
         <div class="vis" aria-hidden="true"><div class="phone"><img src="img/app-home.jpg" alt="" loading="lazy"></div></div>
-        <h3>Find the layer your methods leave open</h3>
-        <p>Finish your own Pattern Map and see the gap for yourself, then ask Dr. Amaey anything.</p>
+        <h3>Leave with a blueprint for session one</h3>
+        <p>Finish your own Pattern Map, see which layer your methods leave open, then ask Dr. Amaey anything.</p>
       </div>
     </div>
 
@@ -898,7 +933,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
       </div>
       <div class="rv d1">
         <h2 id="ws-h" style="font-size:clamp(32px,3.6vw,46px)">The map you take home</h2>
-        <p>You fill in your own Pattern Map live, on the case study or on a mild pattern of your own. It stays in the free NQH™ Practice app on your phone.</p>
+        <p>You fill in your own Pattern Map live, on the case study or on a mild pattern of your own. Use it as the blueprint for your next first session with any client. It stays in the free NQH™ Practice web app, which opens in your phone's browser. Nothing to install.</p>
         <p>The last line matters most. It shows which layer the methods you already know leave open, so you see the gap with your own eyes.</p>
         <a class="textlink" href="#checkout" data-checkout>Save my seat for ₹96 + GST</a>
       </div>
@@ -915,11 +950,11 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
       <div class="fitcard yes rv">
         <h3>This is for you if</h3>
         <ul>
-          <li>You practise Reiki, tarot, theta, EFT, pranic or another energy method</li>
-          <li>You coach, and clients understand the plan but don't follow through</li>
-          <li>You're a therapist or counsellor curious about body and energy work</li>
+          <li>You practise Reiki, tarot, theta, EFT, pranic or another method and want an order for using them</li>
+          <li>You coach, and clients agree to the plan but don't follow through</li>
+          <li>You're a therapist or counsellor who wants body and energy work you can explain</li>
           <li>You've collected certificates and want one method that joins them</li>
-          <li>You're serious about becoming a healer and want to start properly</li>
+          <li>You're new and want to learn properly, with practice, before your first paying client</li>
         </ul>
       </div>
       <div class="fitcard no rv d1">
@@ -960,7 +995,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
         <div class="bio">
           <h3>Dr. Amaey A. Parekh</h3>
           <p class="role">Counselling Psychologist (MAPC) · MDS Prosthodontist · Theta Healer · NLP Practitioner</p>
-          <p>Amaey brings a clinician's precision to healing: examine first, then treat. He leads the method and science side of NQH™, trains practitioners in its four layers, and hosts this masterclass himself.</p>
+          <p>Amaey works the way he was trained as a psychologist: understand the whole pattern first, then choose where to work. He leads the method and science side of NQH™, trains practitioners in its four layers, and hosts this masterclass himself.</p>
         </div>
         <div class="bio">
           <h3>Pankaj S. Nikam</h3>
@@ -970,6 +1005,15 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
         <div class="letter">
           <p>“Between us we trained in more than 35 modalities before we built NQH™, because we kept seeing what you're probably seeing: clients felt better, then came back with the same story. On Sunday I'll teach you the way I teach our practitioners. Bring your questions. I stay until they're answered.”</p>
           <p class="sig">Dr. Amaey</p>
+        </div>
+        <div class="hold">
+          <p class="hold-h">If you train with us after Sunday, you're not on your own</p>
+          <ul>
+            <li><b>We teach the live classes ourselves.</b> The people you meet on Sunday are the people who train you.</li>
+            <li><b>You practise, we correct.</b> Case studies with feedback, not a folder of videos.</li>
+            <li><b>Assessed, not just attended.</b> IPHM-accredited, with an assessment and 5 case studies.</li>
+            <li><b>Someone to ask.</b> One person on our team for every question, and a practitioner community for the cases that come up.</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -1044,7 +1088,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
     <div class="rv">
       <p class="eyebrow">One Sunday morning</p>
       <h2 id="final-h">Stop guessing which layer to work on</h2>
-      <p>Three hours, live with Dr. Amaey. You'll read a case on all four layers, feel the method in your own body and leave with your own map. If NQH™ is right for you, you'll know by the end of the class.</p>
+      <p>Three hours, live with Dr. Amaey. You'll work a case on all four layers and leave with your own Pattern Map, the blueprint for your next session. If NQH™ is right for you, you'll know by the end of the class.</p>
     </div>
     <div class="ticket rv d1">
       <div class="amt">₹96<small>+ GST at checkout</small></div>
@@ -1106,14 +1150,15 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
   var qs=location.search||'';
   var NEXT_URL='https://wa.me/919226274320?text='+encodeURIComponent('Hi Team Miindtraa, please tell me the next date of the NQH Action Masterclass.');
   var closed=(new Date()-new Date(RUN.start))>15*60*1000;
-  document.querySelectorAll('[data-checkout]').forEach(function(a){
+  function wireCheckout(root){(root||document).querySelectorAll('[data-checkout]').forEach(function(a){
     if(closed){a.removeAttribute('data-checkout');a.href=NEXT_URL;a.target='_blank';a.rel='noopener';a.textContent='Tell me the next live date'}
     else{a.href=CHECKOUT_URL+qs;a.target='_top';a.rel='noopener'}
-  });
+  })}
+  wireCheckout();
   document.querySelectorAll('[data-run]').forEach(function(el){var k=el.getAttribute('data-run');if(RUN[k])el.textContent=RUN[k]});
 
   /* ticker */
-  var TK=['Live on Zoom · '+RUN.short,'Science-backed','Neuroscience','Integration','IPHM-accredited','500+ practitioners trained','5.0 on Google','₹96 + GST'];
+  var TK=['Live on Zoom · '+RUN.short,'For healers, coaches, therapists and new practitioners','IPHM-accredited','5.0 on Google','500+ practitioners trained','₹96 + GST'];
   document.getElementById('tk').innerHTML=TK.concat(TK).map(function(t){return '<span>'+t+'</span>'}).join('');
 
   var cd=document.querySelector('[data-countdown]');
@@ -1129,7 +1174,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function countUp(el){
     if(reduce)return;var to=+el.getAttribute('data-count'),t0=null;
-    function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1400),v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=v.toLocaleString('en-IN');if(p<1)requestAnimationFrame(f)}
+    function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/600),v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=v.toLocaleString('en-IN');if(p<1)requestAnimationFrame(f)}
     requestAnimationFrame(f);
   }
   var watch=document.querySelectorAll('.rv,#ws,#orbit');
@@ -1144,10 +1189,10 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
 
   /* persona tabs */
   var P={
-    healer:{q:'Aray, yeh bhi seekh liya, yeh bhi seekh liya.',p:'Reiki, tarot, theta and more, and still no way to use them together. Clients feel relief, then come back with the same issue.',h:'One map and one order for everything you already know',f:'NQH™ reads the pattern on four layers first, so you know which of your methods to use, and when.'},
-    coach:{q:'She knows exactly what to do. She commits, then quietly pulls back.',p:'The plan is clear. The pattern sits in her feelings and her nervous system, where a plan never reaches.',h:'Work on the layers underneath the plan',f:'NQH™ adds the feeling and body layers to your coaching, so the action finally has something to stand on.'},
-    therapist:{q:'The language of psychology and energy work is completely separate.',p:'You want an approach grounded in psychology and neuroscience, so logical clients don\'t dismiss it as woo-woo.',h:'A science-backed bridge between the two',f:'NQH™ was built by two counselling psychologists. It explains body and energy work in language your clients and your training both respect.'},
-    'new':{q:'If you are not assessed against what you have learned, then it is partial learning.',p:'You want to help people properly, and you don\'t want to become one more certificate collector.',h:'Start with one complete method that is assessed',f:'NQH™ certification is IPHM-accredited and asks for a real assessment and 5 case studies, not just attendance.'}
+    healer:{q:'Aray, yeh bhi seekh liya, yeh bhi seekh liya.',p:'Reiki, tarot, theta and more. Each one works on its own. Nobody showed you which one to use first for the client sitting in front of you.',h:'One order for everything you already know',f:'NQH™ reads the client on four layers first. Then you know which of your methods goes in at which point of the session.'},
+    coach:{q:'Sirf NLP kaam nahi karega.',p:'Your client understands the plan and agrees to it. Then she doesn\'t do it. The block sits in what she feels and what her body does, and coaching questions don\'t reach there.',h:'Add the two layers coaching leaves out',f:'NQH™ gives you simple guided work for feelings and the body, so the plan finally has something to stand on.'},
+    therapist:{q:'The language of psychology and energy work is completely separate.',p:'You trust the psychology. Body and energy work interests you, but you won\'t use anything you can\'t explain to a client or a colleague.',h:'Energy work you can explain in psychology language',f:'NQH™ was built by two counselling psychologists. Every step has a reason you can say out loud to your most logical client.'},
+    'new':{q:'If you are not assessed against what you have learned, then it is partial learning.',p:'You want to do this properly, with someone checking your work, before you take your first paying client.',h:'Learn one method properly, with someone watching',f:'NQH™ certification is IPHM-accredited. You practise on case studies, submit 5 of your own and pass an assessment, with both founders answering your questions.'}
   };
   var tabs=document.querySelectorAll('.tab'),panel=document.getElementById('panel');
   function showP(k){var d=P[k];pq.textContent=d.q;pp.textContent=d.p;fh.textContent=d.h;fp.textContent=d.f;panel.classList.remove('swap');void panel.offsetWidth;panel.classList.add('swap')}
@@ -1183,7 +1228,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
   picks.forEach(function(b){b.addEventListener('click',function(){
     picks.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
     reply.hidden=false;reply.style.animation='none';void reply.offsetWidth;reply.style.animation='';
-    reply.textContent=REPLY[b.getAttribute('data-k')]+' Keep your answer. You\'ll write it down live and see how it holds up as each layer is revealed.';
+    reply.innerHTML=REPLY[b.getAttribute('data-k')]+' Keep your answer. You\'ll write it down live and see how it holds up as each layer is revealed. <a class="mcta" href="#checkout" data-checkout>Save my seat for Sunday →</a>';wireCheckout(reply);
     track('D2_MeeraPick',{door:'d2',pick:b.getAttribute('data-k')});
   })});
 
@@ -1233,13 +1278,13 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
 
   /* wins wall: real community screenshots */
   var WINS=[
-    {img:'sukanya',h:'A 12-week client booked at ₹30,000',n:'Sukanya Vivek',note:'“This beautiful framework makes it very easy to follow”'},
     {img:'pratusha',h:'“Best decision to get certified with NQH”',n:'Pratusha',note:'Happy every time she delivers a session'},
-    {img:'anuusha',h:'A ₹76,000 coaching client',n:'Anuusha Chekodu',note:'Career and money coaching',short:true},
-    {img:'soma',h:'Her client signed up for 5 more sessions',n:'Soma',note:'After one session using FFT and grounding'},
-    {img:'shilpaa',h:'₹37,500 for 12 sessions, paid in full',n:'Shilpaa Chogle',note:'Booked after seeing her videos'},
     {img:'aarti',h:'Scored 25/25 on the NQH™ Level 1 assessment',n:'Aarti Bharj',note:'“I feel I have changed so much in 1 month”'},
-    {img:'vanita',h:'Daily FFT practice made a positive difference',n:'Vanita',note:'Two sessions into her training'}
+    {img:'soma',h:'Her client signed up for 5 more sessions',n:'Soma',note:'After one session using FFT and grounding'},
+    {img:'vanita',h:'Daily FFT practice made a positive difference',n:'Vanita',note:'Two sessions into her training'},
+    {img:'sukanya',h:'“This framework makes it very easy to follow”',n:'Sukanya Vivek',note:'Her client booked a 12-week journey'},
+    {img:'shilpaa',h:'A client booked a full 12-session package',n:'Shilpaa Chogle',note:'After seeing her videos'},
+    {img:'anuusha',h:'A new long-term coaching client',n:'Anuusha Chekodu',note:'Career and money coaching',short:true}
   ];
   var wins=document.getElementById('wins'),lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg');
   WINS.forEach(function(w,i){
