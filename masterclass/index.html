@@ -304,7 +304,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
       <h1>Why do the same problems keep coming back, even after healing?</h1>
       <p class="sub">Spend one Sunday morning live with Dr. Amaey. You'll work through a client's pattern the way a trained practitioner does and feel one NQH™ technique on yourself. You leave with your own Pattern Map, and you keep every method you already know.</p>
       <div class="cta-row">
-        <a class="btn" href="#checkout" data-checkout>Save my seat for ₹96<small>+ GST at checkout. Zoom link on WhatsApp and email.</small></a>
+        <a class="btn" href="#checkout" data-checkout>Save my seat for ₹96<small>+ GST at checkout. Joining details by email right after you pay.</small></a>
         <p class="count" aria-live="polite"><strong data-countdown>Sunday 3 January, 10 AM IST</strong><span data-countdown-sub>Live session, 3 hours</span></p>
       </div>
       <ul class="proof" aria-label="Why people trust Miindtraa">
@@ -510,7 +510,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
         <li>Your Pattern Map and toolkit check in the free NQH™ Practice app</li>
         <li>Live Q&amp;A until 1 PM</li>
       </ul>
-      <a class="btn block" href="#checkout" data-checkout>Save my seat for ₹96<small>Zoom link on WhatsApp and email</small></a>
+      <a class="btn block" href="#checkout" data-checkout>Save my seat for ₹96<small>Joining details by email right after you pay</small></a>
       <p class="fine">Secure checkout on Miindtraa Academy (academy.miindtraa.com)</p>
     </div>
   </div>
@@ -561,7 +561,17 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
 
   /* checkout links keep the ad's UTM tags */
   var qs=location.search||'';
-  document.querySelectorAll('[data-checkout]').forEach(function(a){a.href=CHECKOUT_URL+qs;a.target='_top';a.rel='noopener'});
+  /* seats close 15 minutes after the start; after that every button asks for the next date on WhatsApp */
+  var CLOSE_AFTER_MS=15*60*1000;
+  var NEXT_URL='https://wa.me/919226274320?text='+encodeURIComponent('Hi Team Miindtraa, please tell me the next date of the NQH Action Masterclass.');
+  var closed=(new Date()-new Date(RUN.start))>CLOSE_AFTER_MS;
+  document.querySelectorAll('[data-checkout]').forEach(function(a){
+    if(closed){
+      a.removeAttribute('data-checkout');a.href=NEXT_URL;a.target='_blank';a.rel='noopener';
+      var sm=a.querySelector('small');a.textContent='Tell me the next live date';
+      if(sm){sm.textContent='This run has started. We will WhatsApp you the next date.';a.appendChild(sm)}
+    }else{a.href=CHECKOUT_URL+qs;a.target='_top';a.rel='noopener'}
+  });
 
   document.querySelectorAll('[data-run]').forEach(function(el){var k=el.getAttribute('data-run');if(RUN[k])el.textContent=RUN[k]});
 
@@ -569,7 +579,8 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
   var cd=document.querySelector('[data-countdown]'),cds=document.querySelector('[data-countdown-sub]');
   function tick(){
     var ms=new Date(RUN.start)-new Date();
-    if(ms<=0){cd.textContent='We are live now';cds.textContent='Join from your Zoom link';return}
+    if(ms<=-3*36e5){cd.textContent='This run has ended';cds.textContent='Ask us on WhatsApp for the next live date';return}
+    if(ms<=0){cd.textContent='We are live now';cds.textContent='Already booked? Join from Miindtraa Academy';return}
     var d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
     cd.textContent=d>0?('Starts in '+d+(d==1?' day ':' days ')+h+' hr'):('Starts in '+h+' hr '+m+' min');
     cds.textContent=RUN.short+', live for 3 hours';
