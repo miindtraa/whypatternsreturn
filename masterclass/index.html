@@ -396,7 +396,7 @@ footer .legal{margin-top:34px;padding-top:20px;border-top:1px solid rgba(255,255
 dialog{border:0;padding:0;background:transparent;max-width:min(92vw,980px);width:auto}
 dialog::backdrop{background:rgba(30,16,36,.9)}
 dialog video{max-height:82vh;width:auto;border-radius:14px;background:#000}
-.dclose{position:absolute;top:-46px;right:0;background:none;border:0;color:#fff;font:800 16px var(--sans);cursor:pointer;padding:8px}
+.dclose{position:absolute;top:10px;right:10px;z-index:3;background:rgba(30,16,36,.8);border-radius:999px;border:0;color:#fff;font:800 16px var(--sans);cursor:pointer;padding:8px}
 .dcap{color:#F3E6DC;font-size:14px;margin-top:10px;text-align:center}
 
 
@@ -455,7 +455,7 @@ dialog video{max-height:82vh;width:auto;border-radius:14px;background:#000}
 .win button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,#fff)}
 .win.short button{max-height:none}.win.short button::after{display:none}
 .wins-cap{font-size:14px;color:var(--muted);margin-top:4px}
-#lb{border:0;padding:0;background:transparent;max-width:min(92vw,520px)}
+#lb{position:relative;border:0;padding:0;background:transparent;max-width:min(92vw,520px)}
 #lb img{max-height:86vh;width:auto;border-radius:14px}
 
 /* comparison table (from Nihar's page) */
@@ -551,6 +551,7 @@ dialog video{max-height:82vh;width:auto;border-radius:14px;background:#000}
 .cmp .y{font-size:15px}
 @media (max-width:980px){.voices{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){
+  .cmp{min-width:0}.cmp th:nth-child(3),.cmp td:nth-child(3){display:none}.cmp th,.cmp td{padding:13px 10px;font-size:14px}.cmp td:first-child,.cmp th:first-child{width:46%}
   .voices{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;margin:24px -20px 20px;padding:4px 20px 14px;-webkit-overflow-scrolling:touch}
   .voice{scroll-snap-align:start}
   .swipe{display:block;margin:18px 0 -10px;font-size:13px;font-weight:800;color:var(--rose)}
@@ -762,7 +763,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
         <p class="who"><b>Dr. Avisha Mathur</b>, Theta and tapping practitioner</p>
       </div>
     </div>
-    <div class="vwall-h rv"><h3>Every practitioner below trained with us</h3><p>Tap any clip to watch it with sound.</p></div>
+    <div class="vwall-h rv"><h3>Practitioners and participants, in their own words</h3><p>Tap any clip to watch it with sound.</p></div>
     <div class="vwall" aria-label="Practitioner video testimonials"><div class="vtrack" id="vtrack"></div></div>
     <div class="trust rv">
       <img class="iphm" src="img/iphm.png" alt="IPHM accredited training provider" loading="lazy">
@@ -787,12 +788,12 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
       <article class="voice rv d1"><span class="vi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9z"/><path d="M7 5H5v15h14V5h-2"/><path d="M8 11h8M8 15h5"/></svg></span><span class="vt">No blueprint for the session</span><q>If you suddenly ask me what to do, I'm like blank.</q><p>You know the techniques. What happens in session one, two and three is still a guess.</p><div class="vs"><b>In the masterclass</b>Your own Pattern Map, filled in live. Use it as the plan for session one with any client.</div></article>
       <article class="voice rv d2"><span class="vi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5C6 4 9 4 12 6c3-2 6-2 9-.5V19c-3-1.5-6-1.5-9 .5-3-2-6-2-9-.5z"/><path d="M12 6v13.5"/></svg></span><span class="vt">Theory, not practice</span><q>My training was surface level.</q><p>You watched demos. Nobody watched you work a real case and told you what to change.</p><div class="vs"><b>In the masterclass</b>You work a full case yourself, step by step, with Dr. Amaey guiding you.</div></article>
       <article class="voice rv d3"><span class="vi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.8v.5"/><path d="M12 16.8v.2"/></svg></span><span class="vt">Logical clients don't buy in</span><q>The language of psychology and energy work is completely separate.</q><p>A doctor or an engineer asks how it works, and your answer doesn't satisfy them, or you.</p><div class="vs"><b>In the masterclass</b>The psychology and neuroscience behind each layer, in words a logical client accepts.</div></article>
-      <article class="voice rv"><span class="vi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/></svg></span><span class="vt">On your own after the course</span><q>Is there any support in the actual doing part of it?</q><p>The course ends. Your first difficult client comes after that, when there's no one left to ask.</p><div class="vs"><b>In the masterclass</b>Bring your real client questions. Dr. Amaey answers them live, until they're done.</div></article>
+      <article class="voice rv"><span class="vi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/></svg></span><span class="vt">On your own after the course</span><q>Is there any support in the actual doing part of it?</q><p>The course ends. Your first difficult client comes after that, when there's no one left to ask.</p><div class="vs"><b>In the masterclass</b>Bring one real client question and ask Dr. Amaey live.</div></article>
       <article class="voice rv d1"><span class="vi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.7"/><path d="M4 4v4h4"/></svg></span><span class="vt">Clients don't follow through</span><q>Sirf NLP kaam nahi karega.</q><p>The client agrees to the plan in the session and doesn't do it at home. Talking isn't reaching it.</p><div class="vs"><b>In the masterclass</b>Why a clear plan stalls in feelings and the body, and what to work on there.</div></article>
       <article class="voice rv d2"><span class="vi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg></span><span class="vt">Paying to learn, again</span><q>I'm just investing, investing and investing. And I'm not even getting clients.</q><p>Each new certificate looks like the missing piece. A few months later, your sessions look the same.</p><div class="vs"><b>In the masterclass</b>See exactly which layer your current methods leave open, before you buy another course.</div></article>
-      <article class="voice rv d3"><span class="vi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h10M7 9h10M7 5c5 0 6 2 6 4s-2 4-6 4l7 6"/></svg></span><span class="vt">Charging feels wrong</span><q>If I'm charging people, is it like I'm asking for money I shouldn't?</q><p>When you can't explain what you do, a fair fee feels like asking for a favour.</p><div class="vs"><b>In the masterclass</b>A clear way to explain what you do, so a fair fee stops feeling like a favour.</div></article>
+      <article class="voice rv d3"><span class="vi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h10M7 9h10M7 5c5 0 6 2 6 4s-2 4-6 4l7 6"/></svg></span><span class="vt">Charging feels wrong</span><q>If I'm charging people, is it like I'm asking for money I shouldn't?</q><p>When you can't explain what you do, a fair fee feels like asking for a favour.</p><div class="vs"><b>In the masterclass</b>A clear way to explain what you do, which makes your fee easier to say out loud.</div></article>
     </div>
-    <div class="bridge rv"><p>Every one of these is answered in the masterclass. Under all eight sits the same gap: <b>no single map of the client</b>. You have tools, but no order for them. That order is what NQH™ gives you, and you'll use it live, on a real case.</p><a class="btn" href="#checkout" data-checkout>Save my seat · ₹96 + GST <span class="arr" aria-hidden="true">→</span></a></div>
+    <div class="bridge rv"><p>The masterclass takes these on directly. Under all eight sits the same gap: <b>no single map of the client</b>. You have tools, but no order for them. That order is what NQH™ gives you, and you'll use it live, on a case.</p><a class="btn" href="#checkout" data-checkout>Save my seat · ₹96 + GST <span class="arr" aria-hidden="true">→</span></a></div>
   </div>
 </section>
 
@@ -1033,7 +1034,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
           <p>Pankaj leads NQH™'s guided healing experiences, where the method is felt rather than explained, and the Practitioner Readiness Calls for people who want to train further. He is the author of <i>The Place I Call Me</i>.</p>
         </div>
         <div class="letter">
-          <p>“Between us we trained in more than 35 modalities before we built NQH™, because we kept seeing what you're probably seeing: clients felt better, then came back with the same story. In the masterclass I'll teach you the way I teach our practitioners. Bring your questions. I stay until they're answered.”</p>
+          <p>“Between us we trained in more than 35 modalities before we built NQH™, because we kept seeing what you're probably seeing: clients felt better, then came back with the same story. In the masterclass I'll teach you the way I teach our practitioners. Bring your questions.”</p>
           <p class="sig">Dr. Amaey</p>
         </div>
         <div class="hold">
@@ -1093,7 +1094,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
   </div>
 </section>
 
-<dialog id="lb" aria-label="Screenshot"><img id="lbimg" alt=""></dialog>
+<dialog id="lb" aria-label="Screenshot"><button type="button" class="dclose" aria-label="Close">Close ✕</button><img id="lbimg" alt=""></dialog>
 
 <!-- FAQ -->
 <section class="bg-white" aria-labelledby="faq-h">
@@ -1154,7 +1155,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
 </footer>
 
 <div class="bar" id="bar" aria-hidden="true">
-  <div class="t"><b>Live NQH™ Masterclass · ₹96 + GST</b><span data-run="short">3 Jan, 10 AM IST</span></div>
+  <div class="t"><b>NQH™ Action Masterclass · ₹96 + GST</b><span data-run="short">3 Jan, 10 AM IST</span></div>
   <a class="btn" href="#checkout" data-checkout tabindex="-1">Save my seat</a>
 </div>
 
@@ -1287,7 +1288,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
 
   /* practitioner clips (consent on file, from the All testimonials NQH folder) */
   var CLIPS=[
-    {id:'bindia',len:'1:26',name:'Bindia',role:'Life coach and Reiki practitioner, Mumbai',res:'Made her methods holistic',q:"I really didn't know how to combine them and make it holistic."},
+    {id:'bindia',len:'1:26',name:'Bindiya',role:'Life coach and Reiki practitioner, Mumbai',res:'Made her methods holistic',q:"I really didn't know how to combine them and make it holistic."},
     {id:'hardeep',len:'1:06',name:'Hardeep Kaur',role:'Counsellor, healer and hypnotherapist',res:'Found her protocol',q:'Now I know my protocol, how I have to go and how I have to deal with this particular situation.'},
     {id:'anusha',len:'0:33',name:'Anusha',role:'Healing practitioner',res:'The missing piece',q:'If there was emotional release, the manifestation part was missing. But here, the whole solution is here.'},
     {id:'comptherapist',len:'0:39',name:'Dr. Birinder',role:'Complementary therapist, UK',res:'Felt at home',q:'Once I started with you, I could palpably feel that this is home.'},
