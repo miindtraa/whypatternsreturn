@@ -127,7 +127,7 @@ section{padding:104px 0;position:relative}
 /* fusion band */
 .fusion{padding:58px 0;overflow:hidden}
 .fusion .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px}
-.fusion .f{font:800 clamp(17px,2vw,24px)/1 var(--sans);color:var(--ink);background:#fff;border:1.5px solid rgba(201,151,63,.45);padding:14px 20px;border-radius:999px;box-shadow:0 8px 20px rgba(138,98,32,.1);animation:glowf 7.5s ease-in-out infinite}
+.fusion .f{font:800 clamp(17px,2vw,24px)/1 var(--sans);color:var(--ink);background:#fff;border:1.5px solid rgba(201,151,63,.45);padding:14px 20px;border-radius:999px;box-shadow:0 8px 20px rgba(138,98,32,.1)}
 .fusion .f:nth-of-type(2){animation-delay:1.5s}.fusion .f:nth-of-type(3){animation-delay:3s}.fusion .f:nth-of-type(4){animation-delay:4.5s}.fusion .f:nth-of-type(5){animation-delay:6s}
 @keyframes glowf{0%,12%,100%{box-shadow:0 8px 20px rgba(138,98,32,.1)}5%{box-shadow:0 0 0 6px rgba(241,207,138,.45),0 0 34px rgba(241,207,138,.9);border-color:var(--gold)}}
 .fusion .x{font:700 28px/1 var(--serif);color:var(--gold)}
@@ -423,7 +423,7 @@ dialog video{max-height:82vh;width:auto;border-radius:14px;background:#000}
 
 /* metrics bar (from Darshit's page) */
 .metrics{background:linear-gradient(180deg,#160A1B,#1E1024);border-top:1px solid rgba(241,207,138,.3);border-bottom:1px solid rgba(241,207,138,.3);padding:28px 0;position:relative;overflow:hidden}
-.metrics::before{content:"";position:absolute;top:0;left:-30%;width:30%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,236,190,.12),transparent);animation:sweep 6s ease-in-out infinite}
+.metrics::before{display:none;content:"";position:absolute;top:0;left:-30%;width:30%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,236,190,.12),transparent);animation:sweep 6s ease-in-out infinite}
 @keyframes sweep{to{left:130%}}
 .metrics .row{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;text-align:center;position:relative}
 .metrics .row>div+div{border-left:1px solid rgba(241,207,138,.18)}
@@ -480,7 +480,7 @@ dialog video{max-height:82vh;width:auto;border-radius:14px;background:#000}
 .mini-case b{display:block;font:800 11px/1 var(--sans);color:var(--ink);border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:8px}
 .mini-case i{display:block;height:6px;border-radius:3px;background:#EADFE3;margin:7px 0}
 .mini-case i.hl{background:var(--gold-l);width:70%}
-.breath{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFFDF5,#F7DFA6 55%,#E3B865);box-shadow:0 0 40px rgba(241,207,138,.9);animation:b448 16s ease-in-out infinite}
+.breath{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFFDF5,#F7DFA6 55%,#E3B865);box-shadow:0 6px 18px rgba(176,140,60,.25);animation:b448 16s ease-in-out infinite}
 @keyframes b448{0%{transform:scale(.6)}25%{transform:scale(1.15)}50%{transform:scale(1.15)}100%{transform:scale(.6)}}
 .breath-lbl{position:absolute;bottom:12px;left:0;right:0;text-align:center;font:800 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--rose)}
 .phone{width:96px;height:150px;border-radius:18px;border:5px solid var(--night);background:#FFF8EA;overflow:hidden;box-shadow:0 16px 30px rgba(30,16,36,.25);transform:rotate(4deg);transition:transform .4s var(--ease);position:relative}
@@ -606,7 +606,6 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
 
 <!-- HERO -->
 <header class="hero" id="top">
-  <div class="light strong" id="herolight" aria-hidden="true"></div>
   <div class="wrap brand">
     <a class="logo" href="#top" aria-label="Miindtraa">MIINDTRAA<span>School of Healing &amp; Training</span></a>
     <a class="mini" href="#checkout" data-checkout>Join for ₹96</a>
@@ -634,7 +633,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
       <p class="cred"><span><span class="star" aria-hidden="true">★</span>5.0 on Google</span><span><i aria-hidden="true"></i>500+ practitioners trained</span><span><i aria-hidden="true"></i>IPHM-accredited</span></p>
     </div>
     <div class="visual" aria-hidden="true">
-      <div class="halo"></div><div class="ring"></div><div class="beam"></div><div class="crown"><i></i></div><div class="sparks" id="sparks"></div>
+      
       <div class="arch"><picture><source media="(max-width:600px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img src="img/amaey.jpg" alt="" width="900" height="1125" fetchpriority="high"></picture></div>
       <div class="chip-f c1"><img src="img/iphm.png" alt=""><div><b>IPHM</b>accredited provider</div></div>
       <div class="chip-f c2"><div><span class="stars">★★★★★</span><b>5.0 on Google</b>500+ practitioners trained</div></div>
@@ -767,7 +766,6 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
 
 <!-- NQH: the real solution -->
 <section class="nqh bg-dark" aria-labelledby="nqh-h">
-  <div class="light" aria-hidden="true" style="opacity:.75"></div>
   <div class="wrap">
     <div class="center">
       <p class="eyebrow rv">The real solution</p>
@@ -841,7 +839,6 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
 
 <!-- WHY ATTEND -->
 <section class="bg-gold" aria-labelledby="why-h">
-  <div class="light strong" aria-hidden="true" style="opacity:.7"></div>
   <div class="wrap" style="position:relative;z-index:1">
     <div class="center"><p class="eyebrow rv">Why give this one Sunday morning</p><h2 id="why-h" class="rv d1">Leave knowing what to do the next time a client says “it happened again”</h2></div>
     <div class="outs" style="margin-top:34px">
@@ -969,7 +966,6 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
 </section>
 
 <section class="books bg-dark" aria-labelledby="books-h">
-  <div class="light" aria-hidden="true" style="opacity:.7"></div>
   <div class="wrap grid">
     <img class="rv" src="img/books.jpg" alt="The books Rewire Your Reality, Light in the Dark and The Place I Call Me" loading="lazy" width="900" height="600">
     <div class="rv d1">
@@ -1021,7 +1017,6 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
 
 <!-- FINAL -->
 <section class="bg-gold" id="checkout" aria-labelledby="final-h">
-  <div class="light" aria-hidden="true"></div>
   <div class="wrap final">
     <div class="rv">
       <p class="eyebrow">One Sunday morning</p>
@@ -1251,11 +1246,9 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
       if(n.nodeType===3){var f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t))}else{var sp=document.createElement('span');sp.className='w';sp.style.animationDelay=(0.15+i*0.07)+'s';i++;sp.textContent=t;f.appendChild(sp)}});n.parentNode.replaceChild(f,n)}
       else if(n.nodeType===1){wrap(n)}})}
     wrap(h);})();
-  /* golden-white light sparks */
-  (function(){var sp=document.getElementById('sparks');if(!sp||reduce)return;for(var k=0;k<18;k++){var e=document.createElement('span');e.style.left=(Math.random()*100)+'%';e.style.setProperty('--s',(3+Math.random()*6)+'px');e.style.setProperty('--d',(6+Math.random()*7)+'s');e.style.setProperty('--dl',(-Math.random()*10)+'s');e.style.setProperty('--x',((Math.random()-.5)*80)+'px');sp.appendChild(e)}})();
   /* scroll progress and light parallax */
   (function(){var pr=document.getElementById('progress'),hl=document.getElementById('herolight'),tk=false;
-    function f(){tk=false;var y=scrollY,H=document.documentElement.scrollHeight-innerHeight;pr.style.transform='scaleX('+(H>0?y/H:0)+')';if(hl&&!reduce&&y<innerHeight*1.2)hl.style.transform='translateY('+(y*0.3)+'px)'}
+    function f(){tk=false;var y=scrollY,H=document.documentElement.scrollHeight-innerHeight;pr.style.transform='scaleX('+(H>0?y/H:0)+')';}
     addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(f)}},{passive:true});f();})();
   /* 4-4-8 breath label */
   (function(){var l=document.getElementById('breathlbl');if(!l||reduce)return;var t0=Date.now();
