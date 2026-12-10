@@ -652,6 +652,37 @@ dialog video{max-height:82vh;width:auto;border-radius:14px;background:#000}
   .counter .tally .num{font-size:64px}
   .counter .tally p{min-height:0;font-size:14.5px;margin-top:6px}
 }
+
+/* v9: pain you can feel, cleaner wrapping */
+h1,h2,h3,.voice .vt,.voice q,.pflag{text-wrap:balance}
+p,li,.voice p,.voice .vs,.lede{text-wrap:pretty}
+.pains{background:radial-gradient(ellipse 80% 60% at 50% 0%,#B0163F 0%,rgba(176,22,63,0) 70%),linear-gradient(180deg,#5E0B24 0%,#2A0612 100%);color:#F7E6EB;padding:100px 0}
+.pains h2{color:#fff;font-size:clamp(34px,4.2vw,58px);max-width:20em;margin-inline:auto}
+.pains .gh{color:var(--gold-l);background:linear-gradient(transparent 62%,rgba(201,151,63,.35) 62%)}
+.pains .lede{color:#F1D9E0;max-width:44em}
+.pains .lede .gt{color:var(--gold-l)}
+.pflag{background:#fff;color:#B0163F;box-shadow:0 0 0 4px rgba(255,255,255,.15),0 10px 26px rgba(0,0,0,.35)}
+.voice{border:0;box-shadow:0 22px 48px rgba(0,0,0,.45)}
+.voice:hover{box-shadow:0 0 0 2px var(--gold-l),0 28px 56px rgba(0,0,0,.55)}
+.voice .vn{background:linear-gradient(90deg,#D3184F,#9E0F37)}
+.voice .vt{font-size:18px;white-space:normal}
+.voice q{color:#A3123F;font-size:19px}
+.pains .src{color:#E3BFCB!important}
+.pains .swipe{color:var(--gold-l)}
+.bridge{box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.tally p b{color:#C8204E}
+@media (max-width:600px){
+  .pflag{font-size:11px;letter-spacing:.04em;padding:8px 12px}
+  .pains h2{font-size:31px}
+}
+
+.zoomwall{margin-top:56px}
+.zoomwall h3{font:700 clamp(26px,2.6vw,34px)/1.15 var(--serif);margin:0 0 22px}
+.zgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.zgrid figure{margin:0;background:#1B1B1F;border-radius:18px;overflow:hidden;box-shadow:0 0 0 2px var(--gold-l),0 24px 50px rgba(30,16,36,.2)}
+.zgrid img{display:block;width:100%;height:auto}
+.zgrid figcaption{padding:12px 16px;color:#EDE3EA;font-size:14px;font-weight:600}
+@media (max-width:600px){.zgrid{grid-template-columns:1fr}}
 @media (max-width:980px){
   .hero .grid,.feature,.case,.nqh-grid,.ws-wrap,.founders,.final,.tech,.books .grid,.aspire,.who-grid{grid-template-columns:1fr;gap:40px}
   .visual{margin:16px auto 0;max-width:340px}
@@ -831,6 +862,13 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
     </div>
     <div class="vwall-h rv"><h3>Practitioners and participants, in their own words</h3><p>Tap any clip to watch it with sound.</p></div>
     <div class="vwall" aria-label="Practitioner video testimonials"><div class="vtrack" id="vtrack"></div></div>
+    <div class="zoomwall">
+      <div class="center"><p class="eyebrow rv">Inside our live sessions</p><h3 class="rv d1">Real people, real rooms, live on Zoom</h3></div>
+      <div class="zgrid">
+        <figure class="rv"><img src="img/zoom-live-1.jpg" alt="A live NQH session on Zoom with Dr. Amaey, Pankaj and practitioners" width="1100" height="628" loading="lazy"><figcaption>A live NQH® session with practitioners, both founders on screen</figcaption></figure>
+        <figure class="rv d1"><img src="img/zoom-live-2.jpg" alt="Participants in a guided practice on Zoom with eyes closed" width="1100" height="628" loading="lazy"><figcaption>Eyes closed, in a guided practice, live</figcaption></figure>
+      </div>
+    </div>
     <div class="trust rv">
       <img class="iphm" src="img/iphm.png" alt="IPHM accredited training provider" loading="lazy">
       <img src="https://img.flexifunnels.com/images/40022/ANInews_20b54_493.jpeg" alt="ANI News" loading="lazy">
@@ -846,8 +884,8 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
 <section class="pains" id="problems" aria-labelledby="pain-h">
   <div class="wrap">
     <div class="center"><p class="pflag rv">8 problems we hear on almost every call</p>
-    <h2 id="pain-h" class="rv d1">What practitioners tell us on <span class="mark">almost every call</span></h2>
-    <p class="lede rv d2">We recorded more than 50 calls with healers, coaches and therapists this year. These lines kept coming up, almost word for word. If even two of them sound like you, this masterclass is for you.</p></div>
+    <h2 id="pain-h" class="rv d1">“I've done every course. <span class="gh">Why is this still happening to me?</span>”</h2>
+    <p class="lede rv d2">We recorded more than 50 calls with healers, coaches and therapists this year. These lines kept coming up, almost word for word. If even two of them sound like you, <b class="gt">this masterclass is for you.</b></p></div>
     <p class="swipe" aria-hidden="true">Swipe to read all 8 →</p>
     <div class="voices">
       <article class="voice rv"><span class="vi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v4H4zM14 15h6v4h-6z"/><path d="M10 8h4M7 11v4"/></svg></span><span class="vn">Problem 1</span><span class="vt">Too many methods, no order</span><q>Aray, yeh bhi seekh liya, yeh bhi seekh liya.</q><p>Every course added a tool. None of them told you which one to use first, for this client.</p><div class="vs"><b>✓ Solved in the masterclass</b>The four-layer order that tells you which method goes first, for this client.</div></article>
@@ -884,7 +922,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
 <section class="bg-rose" id="case" aria-labelledby="case-h">
   <div class="wrap case">
     <div class="casenote rv">
-      <div class="head"><b>Sample case</b><span>Woman, 34 · not a real client</span></div>
+      <div class="head"><b>Sample case</b><span>Woman, 34</span></div>
       <p>First session went well. She left saying she felt light and calm for the first time in weeks.</p>
       <p>Ten days later she writes:</p>
       <p class="said">“It happened again. My manager asked me to take on one more project and I said yes before he finished the sentence. Then the guilt, the tight chest, and I was angry with myself all night. Why isn’t it holding?”</p>
@@ -1274,13 +1312,13 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
   startBtn.addEventListener('click',function(){starting=!starting;startBtn.setAttribute('aria-pressed',String(starting));if(starting){picked.clear();chips.querySelectorAll('.chip:not(.start)').forEach(function(x){x.setAttribute('aria-pressed','false')});setTimeout(function(){var c=document.getElementById('case');if(c)c.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})},1100)}render()});
   function render(){
     var n=picked.size;num.textContent=n;num.classList.remove('bump');void num.offsetWidth;num.classList.add('bump');
-    tally.classList.toggle('omg',n>=6);
+    tally.classList.toggle('omg',n>=5);
     if(starting){msg.textContent="Perfect. You get to learn one method that holds together, instead of collecting ten that don't. Taking you to the sample case.";return}
     if(n===0){msg.textContent='Tap every method you have learnt. If you are new, tap "None yet, I\'m new".';return}
     if(n<3){msg.textContent=n+(n==1?' certificate':' certificates')+' so far. Keep tapping, most people are surprised by their own number.';return}
-    if(n<6){msg.textContent=n+' certificates. That is '+n+' different ways to start a session, and still no order for using them.';return}
-    if(n<10){msg.textContent=n+' certificates! Be honest: when did you last use more than two of them with the same client?';return}
-    msg.textContent=n+' certificates! You don\'t need certificate number '+(n+1)+'. You need the order that joins the '+n+' you already have.';
+    if(n<5){msg.textContent=n+' certificates. That is '+n+' different ways to start a session, and still no order for using them.';return}
+    if(n<9){msg.innerHTML='<b>'+n+' certificates!</b> You don\'t need another random certificate. You need the order that joins the '+n+' you already have.';return}
+    msg.innerHTML='<b>'+n+' certificates!</b> Be honest: when did you last use more than two of them with the same client? You don\'t need another random certificate.';
   }
 
   /* case study first move */
