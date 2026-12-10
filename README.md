@@ -78,3 +78,16 @@ The app never claims a sensation diagnoses anything, never presents the free exp
 **Miindtraa School of Healing & Training**
 Neurochakra Quantum Healing™ · IPHM Accredited
 Dr. Amaey A. Parekh & Pankaj S. Nikam
+
+---
+
+## Folders in this repository (December 2026)
+
+| Path | What it is |
+|---|---|
+| `/` | The older seeker Pattern Map exercise described above |
+| `/masterclass/` | D2 landing page: NQH™ Action Masterclass, ₹96, live with Dr. Amaey. The ₹96 buttons go to the Miindtraa Academy checkout and keep the ad's UTM tags. Meta pixel events: PageView, D2_ViewPage, D2_CheckoutClick, D2_VideoPlay |
+| `/masterclass/media/` | Practitioner clips (compressed copies from the All testimonials NQH Drive folder, consent on file) |
+| `/app/` | NQH™ Practice app used live in the masterclass. Starter Pass code unlocks the paid tiles |
+
+To move the masterclass to a new Sunday, edit the `RUN` block at the bottom of `masterclass/index.html`, then search the file for "3 January" and "3 Jan" and update the few static mentions.
