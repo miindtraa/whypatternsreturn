@@ -242,7 +242,7 @@ ol.path li b{color:var(--ink)}
 'use strict';
 /* ===== Settings: edit these before each run ===== */
 const CONFIG = {
-  passCodes: ['NQHSTART27'],                 // pass code given inside the Miindtraa Academy course
+  passHashes: ['4ec62464236ea44f'],        // fingerprint of the pass code in the Academy welcome lesson. New code: run passHash('NEWCODE') in the browser console and paste the result here
   buyUrl: 'https://academy.miindtraa.com/web/checkout/6b14f3410eacdad358026b33', // NQH Practitioner Starter Pass checkout
   callUrl: 'https://tidycal.com/miindtraa/nqh-starter-pass-readiness-call',
   whatsapp: '919226274320',
@@ -260,7 +260,8 @@ function h(tag,attrs={},...kids){const e=document.createElement(tag);for(const[k
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.add('hide'),3200)}
 
 /* ---------- pass ---------- */
-function checkCode(c){return CONFIG.passCodes.includes(String(c||'').trim().toUpperCase())}
+function passHash(c){let a=0xcbf29ce484222325n;for(const x of new TextEncoder().encode(String(c||'').trim().toUpperCase()))a=((a^BigInt(x))*0x100000001b3n)&0xffffffffffffffffn;return a.toString(16).padStart(16,'0')}
+function checkCode(c){return CONFIG.passHashes.includes(passHash(c))}
 (function(){const p=new URLSearchParams(location.search).get('pass');if(p&&checkCode(p)){S.unlocked=true;save();history.replaceState(null,'',location.pathname+location.hash)}})();
 function renderPass(){
   $('#passPill').textContent=S.unlocked?'Starter Pass active':'Starter Pass locked';
