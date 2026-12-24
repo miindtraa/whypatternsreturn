@@ -12,6 +12,9 @@
 <script>
 /* © 2026 Miindtraa. Framed inside the Academy add-on page, events go up to the Academy page pixel. Opened directly, this page runs the pixel itself. */
 var D2_FRAMED=(function(){try{return window.self!==window.top}catch(e){return true}})();
+/* Ads, posts and every visitor must land on the Miindtraa Academy page. Opened directly on GitHub, go there (keeps ?utm and fbclid). */
+var D2_HOME='https://academy.miindtraa.com/services/nqh-action-masterclass-addons';
+if(!D2_FRAMED&&/github\.io$/.test(location.hostname)){location.replace(D2_HOME+location.search+location.hash)}
 if(D2_FRAMED){window.fbq=function(){try{window.parent.postMessage({d2px:[].slice.call(arguments)},'https://academy.miindtraa.com')}catch(e){}}}
 else{
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
