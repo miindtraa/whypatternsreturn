@@ -395,6 +395,20 @@ footer .legal{margin-top:34px;padding-top:20px;border-top:1px solid rgba(255,255
 
 dialog{border:0;padding:0;background:transparent;max-width:min(92vw,980px);width:auto}
 dialog::backdrop{background:rgba(30,16,36,.9)}
+.seat{width:min(92vw,520px);background:var(--paper);border-radius:22px;padding:26px 24px 22px;box-shadow:0 30px 80px rgba(0,0,0,.45);color:var(--body);font:500 16px/1.5 var(--sans)}
+.seat h3{font:700 30px/1.1 var(--serif);color:var(--ink);margin:0 0 6px}
+.seat .sub{margin:0 0 16px;color:var(--muted);font-size:15px}
+.seat .line{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:14px;background:var(--white);border:1.5px solid var(--line);margin-bottom:10px}
+.seat .line b{color:var(--ink);white-space:nowrap}
+.seat label.add{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:var(--goldbg);border:1.5px solid var(--gold-l);margin-bottom:10px;cursor:pointer}
+.seat label.add input{width:22px;height:22px;margin-top:2px;accent-color:var(--rose);flex:none}
+.seat label.add span{flex:1}.seat label.add em{font-style:normal;font-weight:800;color:var(--gold-t);white-space:nowrap}
+.seat label.add small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.seat .note{font-size:13.5px;color:var(--muted);margin:6px 0 14px}
+.seat .btn{width:100%}
+.seat .x{position:absolute;top:10px;right:14px;background:none;border:0;font:700 15px var(--sans);color:var(--muted);cursor:pointer;padding:8px}
+#seat{position:fixed}
+
 dialog video{max-height:82vh;width:auto;border-radius:14px;background:#000}
 .dclose{position:absolute;top:10px;right:10px;z-index:3;background:rgba(30,16,36,.8);border-radius:999px;border:0;color:#fff;font:800 16px var(--sans);cursor:pointer;padding:8px}
 .dcap{color:#F3E6DC;font-size:14px;margin-top:10px;text-align:center}
@@ -826,7 +840,7 @@ fbq('init','25705839289113221');
 fbq('track','PageView');
 }
 fbq('trackCustom','D2_ViewPage',{content_name:'NQH Action Masterclass',door:'d2'});
-document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('[data-checkout]');if(!a)return;try{if(sessionStorage.getItem('d2_ic'))return;sessionStorage.setItem('d2_ic','1')}catch(x){}fbq('trackCustom','D2_CheckoutClick',{content_name:'NQH Action Masterclass',door:'d2',value:96,currency:'INR'});},true);
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('[data-go]');if(!a)return;var r=!!(document.getElementById('bxr')||{}).checked,u=!!(document.getElementById('bxa')||{}).checked;try{localStorage.setItem('d2_bump',JSON.stringify({r:r,a:u,t:Date.now()}))}catch(x){}try{if(sessionStorage.getItem('d2_ic'))return;sessionStorage.setItem('d2_ic','1')}catch(x){}fbq('trackCustom','D2_CheckoutClick',{content_name:'NQH Action Masterclass',door:'d2',value:96,currency:'INR',bump_recording:r?'yes':'no',bump_audio:u?'yes':'no',bump_value:(r?199:0)+(u?199:0)});},true);
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=25705839289113221&ev=PageView&noscript=1"></noscript>
 </head>
@@ -1243,6 +1257,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
     <details><summary>Is NQH® really science-backed?</summary><p>NQH® was built by two counselling psychologists and draws on psychology and practical neuroscience, like how the brain learns a new response and how the nervous system settles after stress. It's taught as a learning method, never as medical treatment.</p></details>
     <details><summary>Do I get a certificate?</summary><p>Not for the masterclass. It's an introductory learning session. IPHM-accredited NQH® Practitioner Certification is earned through the 6-week assessed training, including 5 case studies.</p></details>
     <details><summary>Why is it only ₹96?</summary><p>So that everyone in the room has chosen to be there. Free classes fill up with people who never turn up. At ₹96 + GST it stays open to anyone who is serious.</p></details>
+    <details><summary>Will there be a recording?</summary><p>Come live if you can: the practice works when you're in the room doing it. If you want to keep the session, tick the lifetime recording (₹199 + GST) when you book, or add it right after. It opens in your Miindtraa Academy account within 48 hours.</p></details>
     <details><summary>Is it really live?</summary><p>Yes, Dr. Amaey runs it live on Zoom, and our team answers questions in the chat. Come live: the practice works when you're in the room doing it.</p></details>
     <details><summary>What language is it in, and can I join from outside India?</summary><p>English, with a little Hinglish here and there. Practitioners join us from the UK, UAE, US and elsewhere. The time is 10 AM India time (IST).</p></details>
     <details><summary>Will you try to sell me something?</summary><p>At the end we share one optional next step for people who want to go further. The masterclass is complete on its own, and you leave with your Pattern Map either way.</p></details>
@@ -1297,6 +1312,17 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
   <a class="btn" href="#checkout" data-checkout tabindex="-1">Save my seat</a>
 </div>
 
+<dialog id="seat" aria-label="Save my seat"><div class="seat" style="position:relative">
+  <button type="button" class="x" id="seatx" aria-label="Close">Close ✕</button>
+  <h3>Save your seat</h3>
+  <p class="sub">Live on Zoom, <span data-run="short">3 Jan, 10 AM IST</span>. In English.</p>
+  <div class="line"><span>NQH® Action Masterclass seat</span><b>₹96 + GST</b></div>
+  <label class="add"><input type="checkbox" id="bxr"><span>Keep the full recording for life<small>The whole 3-hour session in your Miindtraa Academy account, within 48 hours.</small></span><em>+ ₹199</em></label>
+  <label class="add"><input type="checkbox" id="bxa"><span>Add the Money Rewiring audio<small>A guided NQH® audio for undercharging and fee guilt. Opens by 4 January.</small></span><em>+ ₹199</em></label>
+  <p class="note" id="seatnote">You pay ₹96 + GST now. Anything you tick comes up straight after payment, as one tap. Add-on prices are plus GST.</p>
+  <a class="btn" href="#checkout" data-go>Continue: ₹96 + GST</a>
+</div></dialog>
+
 <dialog id="vd" aria-label="Practitioner video">
   <button class="dclose" id="vclose" type="button">Close ✕</button>
   <video id="vplayer" controls playsinline preload="none"></video>
@@ -1324,6 +1350,17 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
     else{a.href=CHECKOUT_URL+qs;a.target='_top';a.rel='noopener'}
   })}
   wireCheckout();
+  /* Seat sheet: the add-ons a buyer ticks here are offered as one tap after the ₹96 payment (TagMango has no checkout bump on our plan). */
+  var seat=document.getElementById('seat'),go=seat&&seat.querySelector('[data-go]');
+  if(go){go.href=CHECKOUT_URL+qs;go.target='_top';go.rel='noopener'}
+  function seatNote(){var r=document.getElementById('bxr').checked,u=document.getElementById('bxa').checked,n=(r?1:0)+(u?1:0);
+    document.getElementById('seatnote').textContent=n?('You pay ₹96 + GST now. Straight after payment, you add '+(n==2?'both for ₹398':'it for ₹199')+' + GST in one tap.'):'You pay ₹96 + GST now. Anything you tick comes up straight after payment, as one tap. Add-on prices are plus GST.'}
+  if(seat&&seat.showModal&&!closed){
+    document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('[data-checkout]');if(!a)return;ev.preventDefault();try{seat.showModal()}catch(x){location.href=a.href;return}track('D2_SeatSheet',{door:'d2'})});
+    document.getElementById('seatx').addEventListener('click',function(){seat.close()});
+    seat.addEventListener('click',function(ev){if(ev.target===seat)seat.close()});
+    ['bxr','bxa'].forEach(function(id){document.getElementById(id).addEventListener('change',seatNote)});
+  }
   document.querySelectorAll('[data-run]').forEach(function(el){var k=el.getAttribute('data-run');if(RUN[k])el.textContent=RUN[k]});
 
   /* ticker */

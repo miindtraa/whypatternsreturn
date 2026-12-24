@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>You're in | NQH® Action Masterclass add-ons</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1E1024">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+/* © 2026 Miindtraa. Framed inside the Academy add-on page, events go up to the Academy page pixel. Opened directly, this page runs the pixel itself. */
+var D2_FRAMED=(function(){try{return window.self!==window.top}catch(e){return true}})();
+if(D2_FRAMED){window.fbq=function(){try{window.parent.postMessage({d2px:[].slice.call(arguments)},'https://academy.miindtraa.com')}catch(e){}}}
+else{
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','25705839289113221');
+fbq('track','PageView');
+}
+</script>
+<style>
+:root{--night:#1E1024;--paper:#FFF8F2;--white:#fff;--goldbg:#FFF4DE;--rose:#B0245A;--rose-d:#8C1C47;--gold:#C9973F;--gold-t:#8A6220;--gold-l:#F1CF8A;--ink:#1E1024;--body:#3A2F3E;--muted:#625466;--line:rgba(30,16,36,.14);--serif:'Cormorant Garamond',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--body);font:500 17px/1.55 var(--sans)}
+.wrap{max-width:640px;margin:0 auto;padding:36px 20px 56px}
+.ok{display:flex;gap:14px;align-items:center;background:var(--night);color:#fff;border-radius:20px;padding:20px 22px}
+.ok .tick{flex:none;width:44px;height:44px;border-radius:50%;background:#2E8B57;display:grid;place-items:center;font-size:24px;font-weight:800}
+.ok h1{font:700 32px/1.1 var(--serif);margin:0 0 4px;color:#FFF6E3}
+.ok p{margin:0;color:#E9DDEB;font-size:15.5px}
+h2{font:700 30px/1.15 var(--serif);color:var(--ink);margin:34px 0 6px}
+.lead{margin:0 0 18px;color:var(--muted)}
+.card{background:var(--white);border:1.5px solid var(--line);border-radius:18px;padding:20px;margin-bottom:14px}
+.card.main{border:2px solid var(--gold);background:linear-gradient(180deg,#FFFCF5,var(--goldbg))}
+.card .tag{display:inline-block;font:800 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gold-t);background:#FBEBC6;border-radius:20px;padding:6px 10px;margin-bottom:10px}
+.card h3{font:700 25px/1.15 var(--serif);color:var(--ink);margin:0 0 6px}
+.card p{margin:0 0 12px;font-size:15.5px}
+.card ul{margin:0 0 14px;padding-left:20px;font-size:15.5px}
+.price{font:800 20px var(--sans);color:var(--ink);margin-bottom:12px}.price s{color:var(--muted);font-weight:600;font-size:16px;margin-left:6px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:14px 22px;border-radius:14px;background:linear-gradient(180deg,#C42B66,var(--rose));color:#fff;text-decoration:none;text-align:center;font:800 17.5px/1.2 var(--sans);box-shadow:0 5px 0 var(--rose-d),0 12px 24px rgba(176,36,90,.3)}
+.btn.alt{background:var(--white);color:var(--rose);border:2px solid var(--rose);box-shadow:none}
+.no{display:block;text-align:center;margin:22px auto 0;color:var(--muted);font-size:15px}
+.no a{color:var(--muted)}
+.small{font-size:13.5px;color:var(--muted);margin-top:26px;text-align:center}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="ok"><div class="tick" aria-hidden="true">✓</div><div><h1>You're in.</h1><p>Your seat for Sunday 3 January, 10 AM IST is booked. Your Zoom link is on its way by email and WhatsApp.</p></div></div>
+
+  <h2 id="h">One last step</h2>
+  <p class="lead" id="lead">You ticked an add-on when you booked. Finish it here in one tap.</p>
+
+  <section class="card main" id="both" hidden>
+    <span class="tag">Both add-ons</span>
+    <h3>Lifetime recording + Money Rewiring audio</h3>
+    <ul><li>The full 3-hour session, yours to keep. Opens within 48 hours.</li><li>A guided NQH® audio for undercharging and fee guilt. Opens by 4 January.</li></ul>
+    <div class="price">₹398 + GST</div>
+    <a class="btn" data-addon="both" data-v="398" href="https://academy.miindtraa.com/web/checkout/6b2cc08739e3d48c94833b42">Add both for ₹398 + GST</a>
+  </section>
+
+  <section class="card" id="rec" hidden>
+    <span class="tag">Add-on</span>
+    <h3>Keep the full recording for life</h3>
+    <p>The whole 3-hour live session in your Miindtraa Academy account. Rewatch the Meera case, the four layers and the guided NQH® practice whenever you need them. Opens within 48 hours after the session.</p>
+    <div class="price">₹199 + GST</div>
+    <a class="btn" data-addon="recording" data-v="199" href="https://academy.miindtraa.com/web/checkout/6b2cbfb0a93743765c1e9b46">Add the recording for ₹199 + GST</a>
+  </section>
+
+  <section class="card" id="aud" hidden>
+    <span class="tag">Add-on</span>
+    <h3>Money Rewiring audio</h3>
+    <p>A guided NQH® audio with Dr. Amaey A. Parekh for the money patterns many healers carry: undercharging, guilt when you state your fee, discomfort when someone pays you. Opens by 4 January in your Miindtraa Academy account.</p>
+    <div class="price">₹199 + GST</div>
+    <a class="btn" data-addon="audio" data-v="199" href="https://academy.miindtraa.com/web/checkout/6b2cc0171d31ea87d3c81126">Add the audio for ₹199 + GST</a>
+  </section>
+
+  <p class="no"><a href="#" id="nothanks">No thanks, I'm all set</a></p>
+  <p class="small" id="done" hidden>All set. You can close this page. See you live on Sunday 3 January at 10 AM IST.</p>
+  <p class="small">The audio is a practice, not financial advice. Questions: support@miindtraa.com or WhatsApp +91 9226274320.</p>
+</main>
+<script>
+(function(){
+  var b={r:false,a:false},found=false;
+  try{var x=JSON.parse(localStorage.getItem('d2_bump')||'null');if(x&&Date.now()-x.t<3*864e5){b=x;found=true}}catch(e){}
+  var qs=location.search||'';
+  var $=function(id){return document.getElementById(id)};
+  var r=!!b.r,a=!!b.a;
+  if(r&&a){$('both').hidden=false;$('rec').hidden=false;$('aud').hidden=false;$('rec').querySelector('.btn').className='btn alt';$('aud').querySelector('.btn').className='btn alt'}
+  else if(r){$('rec').hidden=false;$('rec').className='card main';$('both').hidden=false;$('both').className='card';$('both').querySelector('.btn').className='btn alt'}
+  else if(a){$('aud').hidden=false;$('aud').className='card main';$('both').hidden=false;$('both').className='card';$('both').querySelector('.btn').className='btn alt'}
+  else{$('h').textContent='Want to keep it?';$('lead').textContent='Two optional add-ons for the masterclass. Pick one, both, or neither.';$('both').hidden=false;$('rec').hidden=false;$('aud').hidden=false;$('rec').querySelector('.btn').className='btn alt';$('aud').querySelector('.btn').className='btn alt'}
+  if(r&&a){$('rec').parentNode.insertBefore($('both'),$('rec'))}
+  if(r&&!a){$('rec').parentNode.insertBefore($('rec'),$('both'))}
+  if(a&&!r){$('aud').parentNode.insertBefore($('aud'),$('both'))}
+  document.querySelectorAll('[data-addon]').forEach(function(el){el.href+=qs;el.target='_top';el.rel='noopener';
+    el.addEventListener('click',function(){fbq('trackCustom','D2_AddonClick',{door:'d2',item:el.getAttribute('data-addon'),value:+el.getAttribute('data-v'),currency:'INR'})})});
+  $('nothanks').addEventListener('click',function(ev){ev.preventDefault();['both','rec','aud'].forEach(function(id){$(id).hidden=true});$('nothanks').parentNode.hidden=true;$('done').hidden=false;$('h').hidden=true;$('lead').hidden=true;fbq('trackCustom','D2_AddonDecline',{door:'d2'})});
+  fbq('trackCustom','D2_AddonView',{door:'d2',ticked_recording:r?'yes':'no',ticked_audio:a?'yes':'no',ticks_found:found?'yes':'no'});
+})();
+</script>
+</body>
+</html>
