@@ -817,9 +817,14 @@ p,li,.voice p,.voice .vs,.lede{text-wrap:pretty}
 
 <!-- Meta pixel: D2 only. PageView plus D2 custom events so D2 never mixes with D1 or D3. -->
 <script>
+/* Inside the Miindtraa Academy page (academy.miindtraa.com/services/nqh-action-masterclass) the pixel runs on the Academy page itself, so events are recorded against the Academy address. Here we only hand each event up to it. Opened directly, this page runs the pixel itself. */
+var D2_FRAMED=(function(){try{return window.self!==window.top}catch(e){return true}})();
+if(D2_FRAMED){window.fbq=function(){try{window.parent.postMessage({d2px:[].slice.call(arguments)},'https://academy.miindtraa.com')}catch(e){}}}
+else{
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','25705839289113221');
 fbq('track','PageView');
+}
 fbq('trackCustom','D2_ViewPage',{content_name:'NQH Action Masterclass',door:'d2'});
 document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('[data-checkout]');if(!a)return;try{if(sessionStorage.getItem('d2_ic'))return;sessionStorage.setItem('d2_ic','1')}catch(x){}fbq('trackCustom','D2_CheckoutClick',{content_name:'NQH Action Masterclass',door:'d2',value:96,currency:'INR'});},true);
 </script>
