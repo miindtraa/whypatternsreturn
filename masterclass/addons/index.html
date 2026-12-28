@@ -44,7 +44,7 @@ h2{font:600 25.2px/1.24 var(--serif);color:var(--ink);margin:34px 0 6px}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:14px 22px;border-radius:14px;background:linear-gradient(180deg,#B93661,var(--rose));color:#fff;text-decoration:none;text-align:center;font:800 17.5px/1.2 var(--sans);box-shadow:0 5px 0 var(--rose-d),0 12px 24px rgba(185,54,97,.3)}
 .btn.alt{background:var(--white);color:var(--rose);border:2px solid var(--rose);box-shadow:none}
 .no{display:block;text-align:center;margin:22px auto 0;color:var(--muted);font-size:15px}
-.no a{color:var(--muted)}
+.no a{color:var(--muted)}.no .btn.alt{color:var(--body);border-color:var(--line)}
 .small{font-size:13.5px;color:var(--muted);margin-top:26px;text-align:center}
 [hidden]{display:none!important}
 .btn{background:linear-gradient(120deg,#C6A640,#DCC36A 55%,#C6A640);color:#2A1B33;border-radius:999px;font-weight:700;box-shadow:0 8px 20px rgba(150,118,28,.24)}
@@ -53,13 +53,13 @@ h2{font:600 25.2px/1.24 var(--serif);color:var(--ink);margin:34px 0 6px}
 </head>
 <body>
 <main class="wrap">
-  <div class="ok"><div class="tick" aria-hidden="true">✓</div><div><h1>You're in.</h1><p>Your seat for Sunday 3 January, 10 AM to 1 PM IST is booked. Your Zoom link is on its way by email and WhatsApp. Not there in 10 minutes? WhatsApp us on +91 92262 74320.</p></div></div>
+  <div class="ok"><div class="tick" aria-hidden="true">✓</div><div><h1>Your seat is booked.</h1><p><b>Nothing more to pay.</b> See you live on 3 January, 10 AM to 1 PM IST. Your Zoom link is on its way by email and WhatsApp. Not there in 10 minutes? WhatsApp us on +91 92262 74320.</p></div></div>
   <div class="app"><b>Save this link for the session.</b> You'll use it live to build your Pattern Map. <a href="https://miindtraa.github.io/whypatternsreturn/app/" target="_blank" rel="noopener">Open the NQH™ Practice app</a></div>
 
-  <h2 id="h">One last step</h2>
-  <p class="lead" id="lead">You ticked an add-on when you booked. Finish it here in one tap.</p>
+  <h2 id="h">Optional extras</h2>
+  <p class="lead" id="lead">These are not part of your ₹96 seat. You can add them now as a separate payment, or skip them. Your seat stays booked either way.</p>
 
-  <section class="card main" id="both" hidden>
+  <section class="card main" id="both">
     <span class="tag">Both add-ons</span>
     <h3>Lifetime recording + Money Rewiring audio</h3>
     <ul><li>The full 3-hour session, yours to keep. Opens within 48 hours.</li><li>A guided NQH™ audio for undercharging and fee guilt. Opens by 4 January.</li></ul>
@@ -67,44 +67,34 @@ h2{font:600 25.2px/1.24 var(--serif);color:var(--ink);margin:34px 0 6px}
     <a class="btn" data-addon="both" data-v="398" href="https://academy.miindtraa.com/web/checkout/6b2cc08739e3d48c94833b42">Add both for ₹398 + GST</a>
   </section>
 
-  <section class="card" id="rec" hidden>
+  <section class="card" id="rec">
     <span class="tag">Add-on</span>
     <h3>Keep the full recording for life</h3>
     <p>The whole 3-hour live session in your Miindtraa Academy account. Rewatch the Meera case, the four layers and the guided NQH™ practice whenever you need them. Opens within 48 hours after the session.</p>
     <div class="price">₹199 + GST</div>
-    <a class="btn" data-addon="recording" data-v="199" href="https://academy.miindtraa.com/web/checkout/6b2cbfb0a93743765c1e9b46">Add the recording for ₹199 + GST</a>
+    <a class="btn alt" data-addon="recording" data-v="199" href="https://academy.miindtraa.com/web/checkout/6b2cbfb0a93743765c1e9b46">Add the recording for ₹199 + GST</a>
   </section>
 
-  <section class="card" id="aud" hidden>
+  <section class="card" id="aud">
     <span class="tag">Add-on</span>
     <h3>Money Rewiring audio</h3>
     <p>A guided NQH™ audio with Dr. Amaey A. Parekh for the money patterns many healers carry: undercharging, guilt when you state your fee, discomfort when someone pays you. Opens by 4 January in your Miindtraa Academy account.</p>
     <div class="price">₹199 + GST</div>
-    <a class="btn" data-addon="audio" data-v="199" href="https://academy.miindtraa.com/web/checkout/6b2cc0171d31ea87d3c81126">Add the audio for ₹199 + GST</a>
+    <a class="btn alt" data-addon="audio" data-v="199" href="https://academy.miindtraa.com/web/checkout/6b2cc0171d31ea87d3c81126">Add the audio for ₹199 + GST</a>
   </section>
 
-  <p class="no"><a href="#" id="nothanks">No thanks, I'm all set</a></p>
-  <p class="small" id="done" hidden>All set. You can close this page. See you live on Sunday 3 January at 10 AM IST.</p>
+  <p class="no"><a class="btn alt" href="#" id="nothanks">No thanks, just my seat</a></p>
+  <p class="small" id="done" hidden>All set. You can close this page. See you live on 3 January at 10 AM IST.</p>
   <p class="small">The audio is a practice, not financial advice. Questions: support@miindtraa.com or WhatsApp +91 9226274320.</p>
 </main>
 <script>
 (function(){
-  var b={r:false,a:false},found=false;
-  try{var x=JSON.parse(localStorage.getItem('d2_bump')||'null');if(x&&Date.now()-x.t<3*864e5){b=x;found=true}}catch(e){}
   var qs=location.search||'';
   var $=function(id){return document.getElementById(id)};
-  var r=!!b.r,a=!!b.a;
-  if(r&&a){$('both').hidden=false;$('rec').hidden=false;$('aud').hidden=false;$('rec').querySelector('.btn').className='btn alt';$('aud').querySelector('.btn').className='btn alt'}
-  else if(r){$('rec').hidden=false;$('rec').className='card main';$('both').hidden=false;$('both').className='card';$('both').querySelector('.btn').className='btn alt'}
-  else if(a){$('aud').hidden=false;$('aud').className='card main';$('both').hidden=false;$('both').className='card';$('both').querySelector('.btn').className='btn alt'}
-  else{$('h').textContent='Want to keep it?';$('lead').textContent='Two optional add-ons for the masterclass. Pick one, both, or neither.';$('both').hidden=false;$('rec').hidden=false;$('aud').hidden=false;$('rec').querySelector('.btn').className='btn alt';$('aud').querySelector('.btn').className='btn alt'}
-  if(r&&a){$('rec').parentNode.insertBefore($('both'),$('rec'))}
-  if(r&&!a){$('rec').parentNode.insertBefore($('rec'),$('both'))}
-  if(a&&!r){$('aud').parentNode.insertBefore($('aud'),$('both'))}
   document.querySelectorAll('[data-addon]').forEach(function(el){el.href+=qs;el.target='_top';el.rel='noopener';
     el.addEventListener('click',function(){fbq('trackCustom','D2_AddonClick',{door:'d2',item:el.getAttribute('data-addon'),value:+el.getAttribute('data-v'),currency:'INR'})})});
   $('nothanks').addEventListener('click',function(ev){ev.preventDefault();['both','rec','aud'].forEach(function(id){$(id).hidden=true});$('nothanks').parentNode.hidden=true;$('done').hidden=false;$('h').hidden=true;$('lead').hidden=true;fbq('trackCustom','D2_AddonDecline',{door:'d2'})});
-  fbq('trackCustom','D2_AddonView',{door:'d2',ticked_recording:r?'yes':'no',ticked_audio:a?'yes':'no',ticks_found:found?'yes':'no'});
+  fbq('trackCustom','D2_AddonView',{door:'d2'});
 })();
 </script>
 </body>
