@@ -247,9 +247,9 @@ const CONFIG = {
   callUrl: 'https://tidycal.com/miindtraa/nqh-starter-pass-readiness-call',
   whatsapp: '919226274320',
   tribeUrl: 'https://academy.miindtraa.com/',
-  tribeFirst: '2027-01-06T02:00:00Z',         // Wed 6 Jan 2027, 7:30 AM IST
+  tribeFirst: '2027-01-20T02:00:00Z',         // Wed 20 Jan 2027, 7:30 AM IST
   audio: 'assets/nqh-self-healing-meditation.m4a',
-  runStart: '2027-01-03T04:30:00Z',          // live masterclass start, 3 Jan 2027 10:00 AM IST. Change for each run
+  runStart: '2027-01-17T04:30:00Z',          // live masterclass start, 17 Jan 2027 10:00 AM IST. Change for each run
   offerAfterMin: 120,                         // Starter Pass offer shows from 12:00 (120 min after start)
   revealAtMin: [36, 55, 59]                   // Meera details 2, 3 and 4 open at 10:36, 10:55, 10:59 during the live run
 };
@@ -497,7 +497,7 @@ function renderTribe(){
   b.append(h('p',{class:'small muted',style:'margin-top:12px'},'Join from the Miindtraa Academy app or academy.miindtraa.com with the same email or phone you used to buy.'));
 }
 function ics(){
-  const s='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Miindtraa//NQH Practice//EN\r\nBEGIN:VEVENT\r\nUID:tribe-2027@miindtraa.com\r\nDTSTAMP:20261206T000000Z\r\nDTSTART:20270106T020000Z\r\nDTEND:20270106T030000Z\r\nRRULE:FREQ=WEEKLY;BYDAY=WE;COUNT=52\r\nSUMMARY:Morning Healing Tribe with Dr. Amaey (NQH)\r\nDESCRIPTION:Join from the Miindtraa Academy app or academy.miindtraa.com\r\nBEGIN:VALARM\r\nTRIGGER:-PT15M\r\nACTION:DISPLAY\r\nDESCRIPTION:Morning Healing Tribe starts in 15 minutes\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n';
+  const s='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Miindtraa//NQH Practice//EN\r\nBEGIN:VEVENT\r\nUID:tribe-2027@miindtraa.com\r\nDTSTAMP:20261206T000000Z\r\nDTSTART:20270120T020000Z\r\nDTEND:20270120T030000Z\r\nRRULE:FREQ=WEEKLY;BYDAY=WE;COUNT=52\r\nSUMMARY:Morning Healing Tribe with Dr. Amaey (NQH)\r\nDESCRIPTION:Join from the Miindtraa Academy app or academy.miindtraa.com\r\nBEGIN:VALARM\r\nTRIGGER:-PT15M\r\nACTION:DISPLAY\r\nDESCRIPTION:Morning Healing Tribe starts in 15 minutes\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n';
   const a=h('a',{href:URL.createObjectURL(new Blob([s],{type:'text/calendar'})),download:'Morning-Healing-Tribe.ics'});document.body.append(a);a.click();a.remove();
 }
 

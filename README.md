@@ -90,4 +90,8 @@ Dr. Amaey A. Parekh & Pankaj S. Nikam
 | `/masterclass/media/` | Practitioner clips (compressed copies from the All testimonials NQH Drive folder, consent on file) |
 | `/app/` | NQH™ Practice app used live in the masterclass. Starter Pass code unlocks the paid tiles |
 
-To move the masterclass to a new Sunday, edit the `RUN` block at the bottom of `masterclass/index.html`, then search the file for "3 January" and "3 Jan" and update the few static mentions.
+The next live run is 17 January 2027. To move the masterclass to a new date:
+
+1. `masterclass/index.html`: edit the `RUN` block at the bottom, then search the file for the old date and update the few static mentions.
+2. `masterclass/addons/index.html`: update the class date and the audio date.
+3. `app/index.html`: update `runStart`, `tribeFirst` and the dates in `ics()`.
